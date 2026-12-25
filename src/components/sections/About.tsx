@@ -1,0 +1,145 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import { gsap, useGSAP } from "@/animations/gsap";
+import { csFoundations } from "@/data/skills";
+import { site } from "@/data/site";
+import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+
+export function About() {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = usePrefersReducedMotion();
+
+  useGSAP(
+    () => {
+      if (reduced) return;
+      gsap.from("[data-about-reveal]", {
+        y: 40,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 70%",
+        },
+      });
+
+      gsap.fromTo(
+        "[data-about-img]",
+        { clipPath: "inset(8% 8% 8% 8%)", scale: 1.08 },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          scale: 1,
+          duration: 1.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 72%",
+          },
+        },
+      );
+
+      gsap.to("[data-about-img] img", {
+        yPercent: -6,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    },
+    { scope: ref, dependencies: [reduced] },
+  );
+
+  return (
+    <section
+      id="about"
+      ref={ref}
+      className="relative z-10 px-5 py-28 md:px-8 md:py-36"
+    >
+      <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+        <div data-about-reveal className="relative mx-auto w-full max-w-md">
+          <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(56,120,180,0.16),transparent_70%)] blur-2xl" />
+          <div
+            data-about-img
+            className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c0c0c]"
+          >
+            <Image
+              src="/images/portraits/about-profile.png"
+              alt={`${site.name} portrait`}
+              fill
+              sizes="(max-width: 1024px) 90vw, 380px"
+              quality={82}
+              className="object-cover object-[50%_18%] scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070707]/75 via-transparent to-black/10" />
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-soft-light"
+              style={{
+                backgroundImage:
+                  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+              }}
+            />
+          </div>
+          <p className="absolute -right-2 bottom-10 rotate-[-8deg] font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/85 md:text-xl">
+            Same curiosity, deeper perspective.
+          </p>
+        </div>
+
+        <div>
+          <p
+            data-about-reveal
+            className="mb-4 text-[11px] tracking-[0.28em] text-white/55 uppercase"
+          >
+            02 | About
+          </p>
+          <h2
+            data-about-reveal
+            className="max-w-xl font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f2f2f2]"
+          >
+            A CS student who builds for the web.
+          </h2>
+          <div
+            data-about-reveal
+            className="mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-white/60"
+          >
+            <p>
+              I&apos;m {site.name}, a Computer Science student focused on
+              frontend development. I care about how interfaces feel, how systems
+              connect, and why a detail either lands or falls flat.
+            </p>
+            <p>
+              I&apos;ve explored backend with .NET and C#, and that foundation
+              shapes how I build on the frontend: clearer structure, better
+              intuition, fewer assumptions.
+            </p>
+          </div>
+
+          <div
+            data-about-reveal
+            className="mt-10 rounded-2xl border border-white/12 bg-white/[0.03] p-5 backdrop-blur-sm md:p-6"
+          >
+            <p className="mb-4 text-[11px] tracking-[0.22em] text-white/55 uppercase">
+              CS Foundation
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {csFoundations.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-3 text-sm text-[#ececec]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#7dd3fc]/75" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
