@@ -148,7 +148,7 @@ export function Experience() {
 
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute top-5 right-5 font-[family-name:var(--font-display)] text-[42px] leading-none font-semibold text-white/[0.045] transition-colors duration-500 group-hover:text-[#7dd3fc]/15"
+                  className="pointer-events-none absolute right-5 bottom-4 font-[family-name:var(--font-display)] text-[44px] leading-none font-semibold text-white/[0.05] transition-colors duration-500 group-hover:text-[#7dd3fc]/20"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
