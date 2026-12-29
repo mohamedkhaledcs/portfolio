@@ -290,7 +290,7 @@ export function Hero() {
           <div
             data-hero-float
             data-depth="1.25"
-            className="absolute bottom-[-6%] left-1 z-30 w-[42%] rotate-[-7deg] rounded-xl border border-white/14 bg-[#0d0d0d] p-1.5 shadow-[0_26px_60px_rgba(0,0,0,0.6)] md:-left-12 md:w-[38%]"
+            className="absolute bottom-3 left-1 z-30 w-[42%] rotate-[-7deg] rounded-xl border border-white/14 bg-[#0d0d0d] p-1.5 shadow-[0_26px_60px_rgba(0,0,0,0.6)] md:-left-12 md:w-[38%]"
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
               <Image
