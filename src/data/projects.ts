@@ -33,7 +33,7 @@ const ordered: ProjectInput[] = [
     description:
       "A complete system for a pharmacy in Egypt: online ordering, WhatsApp orders, a cashier screen, an admin dashboard, role based access, and an offline mode that keeps selling when the connection drops.",
     summary:
-      "A pharmacy system built for a pharmacy: storefront, WhatsApp orders, a cashier screen, an admin dashboard, and an offline mode that keeps selling when the connection drops.",
+      "A complete system for a pharmacy in Egypt: storefront, WhatsApp orders, a cashier screen, an admin dashboard, and an offline mode that keeps selling when the connection drops.",
     role: "Solo build: product, interface, data model",
     context: "Full stack · Client work",
     year: "2026",
