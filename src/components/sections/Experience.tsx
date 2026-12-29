@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
+import { gsap, useGSAP } from "@/animations/gsap";
 import { experience } from "@/data/experience";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
@@ -38,53 +38,57 @@ export function Experience() {
         scrollTrigger: { trigger: ref.current, start: "top 72%" },
       });
 
-      // The thread: it lights from the top as you go down and gives the light
-      // back as you come up, with the head riding the scroll position.
-      const fill = ref.current?.querySelector<HTMLElement>("[data-exp-fill]");
-      const head = ref.current?.querySelector<HTMLElement>("[data-exp-head]");
-      const progress = { value: 0 };
-
-      gsap.to(progress, {
-        value: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: () => "top 78%",
-          end: () => "bottom 62%",
-          scrub: 0.35,
-          invalidateOnRefresh: true,
-        },
-        onUpdate: () => {
-          const v = progress.value;
-          if (fill) fill.style.transform = `scaleY(${v})`;
-          if (head) {
-            head.style.top = `${v * 100}%`;
-            head.style.opacity = v > 0.004 && v < 0.996 ? "1" : "0";
-          }
-        },
-      });
-
-      // Each card takes its light when the thread reaches it, and loses it
-      // again on the way back up.
+      // The thread reads the section's own geometry, so it fills on the way
+      // down and gives the light back on the way up, whatever drives the scroll.
+      const section = ref.current;
+      const fill = section?.querySelector<HTMLElement>("[data-exp-fill]");
+      const head = section?.querySelector<HTMLElement>("[data-exp-head]");
       const items = gsap.utils.toArray<HTMLElement>("[data-exp-card]");
-      // Positions are measured before the photos land, so measure again once
-      // the page has settled.
-      const refresh = () => ScrollTrigger.refresh();
-      window.addEventListener("load", refresh);
-      document.fonts?.ready.then(refresh);
-      window.setTimeout(refresh, 1200);
 
-      items.forEach((card) => {
-        ScrollTrigger.create({
-          trigger: card,
-          start: () => "top 88%",
-          end: () => "bottom 30%",
-          invalidateOnRefresh: true,
-          onToggle: (self) => {
-            card.dataset.live = self.isActive ? "true" : "false";
-          },
+      const clamp = (value: number, min: number, max: number) =>
+        Math.min(max, Math.max(min, value));
+
+      let frame = 0;
+      const paint = () => {
+        frame = 0;
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const start = vh * 0.82;
+        const end = vh * 0.55 - rect.height;
+        const span = start - end || 1;
+        const progress = clamp((start - rect.top) / span, 0, 1);
+
+        if (fill) fill.style.transform = `scaleY(${progress})`;
+        if (head) {
+          head.style.top = `${progress * 100}%`;
+          head.style.opacity = progress > 0.004 && progress < 0.996 ? "1" : "0";
+        }
+
+        items.forEach((card) => {
+          const box = card.getBoundingClientRect();
+          const live = box.top < vh * 0.86 && box.bottom > vh * 0.24;
+          const next = live ? "true" : "false";
+          if (card.dataset.live !== next) card.dataset.live = next;
         });
-      });
+      };
+
+      const schedule = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(paint);
+      };
+
+      paint();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.addEventListener("load", schedule);
+
+      return () => {
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        window.removeEventListener("load", schedule);
+        if (frame) cancelAnimationFrame(frame);
+      };
     },
     { scope: ref, dependencies: [reduced] },
   );
