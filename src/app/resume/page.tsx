@@ -37,7 +37,7 @@ export default function ResumePage() {
             <a
               href="/resume.pdf"
               download="Mohamed-Khaled-CV.pdf"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] px-3.5 py-1.5 text-[10px] font-medium tracking-[0.16em] text-[var(--bg)] uppercase transition-opacity hover:opacity-85"
+              style={{ color: "var(--bg)" }} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] px-3.5 py-1.5 text-[10px] font-medium tracking-[0.16em] uppercase transition-opacity hover:opacity-85"
             >
               <Download size={12} /> Download
             </a>
@@ -96,7 +96,7 @@ export default function ResumePage() {
                 <a
                   href="/resume.pdf"
                   download="Mohamed-Khaled-CV.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[var(--bg)] uppercase"
+                  style={{ color: "var(--bg)" }} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] px-4 py-2 text-[11px] font-medium tracking-[0.16em] uppercase"
                 >
                   <Download size={13} /> Download it
                 </a>
