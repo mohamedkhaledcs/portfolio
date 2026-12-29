@@ -9,6 +9,27 @@ const KNOB = 24;
 const PAD = 3;
 
 /**
+ * The crescent's bounding box is not its centre of mass: the bite sits top
+ * right, so a box-centred moon reads as leaning left. Both icons are the same
+ * size, and the moon gets a small optical nudge right and up plus a slightly
+ * heavier stroke, so the two look equally weighted at 13px.
+ */
+function SunGlyph({ className }: { className?: string }) {
+  return <Sun size={13} strokeWidth={2} className={className} />;
+}
+
+function MoonGlyph({ className }: { className?: string }) {
+  return (
+    <Moon
+      size={13}
+      strokeWidth={2.25}
+      className={className}
+      style={{ transform: "translate(0.6px, -0.6px)" }}
+    />
+  );
+}
+
+/**
  * A slider, not two buttons: the knob is dragged left for light and right for
  * dark, and the icon under the knob is the mode you are in. One tap toggles it,
  * arrow keys pick a side, and the new mode arrives as a circle from the knob.
@@ -126,8 +147,8 @@ export function ThemeSwitch({
         aria-hidden
         className="pointer-events-none absolute inset-0 flex items-center justify-between px-[7px] text-[var(--fg-35)]"
       >
-        <Sun size={13} strokeWidth={2} className={cn("transition-colors", !isDark && "text-[var(--accent)]")} />
-        <Moon size={12} strokeWidth={2} className={cn("transition-colors", isDark && "text-[var(--accent)]")} />
+        <SunGlyph className={cn("transition-colors", !isDark && "text-[var(--accent)]")} />
+        <MoonGlyph className={cn("transition-colors", isDark && "text-[var(--accent)]")} />
       </span>
 
       <span
@@ -145,7 +166,7 @@ export function ThemeSwitch({
           transform: `translate(${knobX}px, -50%)`,
         }}
       >
-        {isDark ? <Moon size={12} strokeWidth={2.2} /> : <Sun size={13} strokeWidth={2.2} />}
+        {isDark ? <MoonGlyph /> : <SunGlyph />}
       </span>
     </button>
   );
