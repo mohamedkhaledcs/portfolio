@@ -8,7 +8,7 @@ export const site = {
     "Computer Science student building web apps with React and Next.js. Clean interfaces, fast pages, and projects that actually ship.",
   intro:
     "I build front ends that feel calm to use: fast pages, clear structure, and details that hold up when you look closer.",
-  email: "mohamedkhaledcs@gmail.com",
+  email: "mohamed.khaled.career@gmail.com",
   resume: "/resume",
   socials: {
     github: "https://github.com/mohamedkhaledcs",

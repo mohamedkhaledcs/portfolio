@@ -35,7 +35,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "iti",
-    period: "Three rounds",
+    period: "2025",
     organization: "ITI",
     role: "Frontend Trainee",
     description:

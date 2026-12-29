@@ -32,7 +32,7 @@ export const journey: JourneyItem[] = [
     period: "2025 / 26",
     title: "Deeper Learning",
     summary:
-      "Grew through teaching as a GDG Obour Frontend Instructor. Explaining concepts made my own understanding sharper.",
+      "Grew through teaching as a GDG Obour frontend mentor. Explaining concepts made my own understanding sharper.",
   },
   {
     id: "current",
