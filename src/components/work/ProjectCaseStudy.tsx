@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import { IconGithub } from "@/components/ui/SocialIcons";
 import { gsap, useGSAP } from "@/animations/gsap";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
@@ -11,9 +11,17 @@ import { CustomCursor } from "@/components/layout/CustomCursor";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SmoothScroller } from "@/components/layout/SmoothScroller";
 import { CursorProvider, useCursor } from "@/hooks/useCursor";
-import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+import { useMediaQuery, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { site } from "@/data/site";
 import type { Project } from "@/data/projects";
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 
 function CaseHeader({ title }: { title: string }) {
   const { setCursor, resetCursor } = useCursor();
@@ -45,6 +53,99 @@ function CaseHeader({ title }: { title: string }) {
         </Link>
       </div>
     </header>
+  );
+}
+
+function LivePreview({ project }: { project: Project }) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const isDesktop = useMediaQuery("(min-width: 900px)");
+  const { setCursor, resetCursor } = useCursor();
+
+  useEffect(() => {
+    const node = frameRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const canEmbed = Boolean(project.liveUrl && project.embeddable);
+
+  return (
+    <div
+      ref={frameRef}
+      className="relative overflow-hidden rounded-xl border border-white/12 bg-[#0b0b0b] shadow-[0_30px_90px_rgba(0,0,0,0.55)]"
+    >
+      <div className="flex items-center gap-2 border-b border-white/10 bg-[#0d0d0d] px-3 py-2.5 md:px-4">
+        <span className="h-2 w-2 rounded-full bg-white/15" />
+        <span className="h-2 w-2 rounded-full bg-white/15" />
+        <span className="h-2 w-2 rounded-full bg-white/15" />
+        <span className="ml-2 truncate rounded-md bg-white/5 px-2.5 py-1 text-[10px] tracking-wide text-white/45 md:ml-3">
+          {project.liveUrl ? hostOf(project.liveUrl) : "source only"}
+        </span>
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-md border border-white/12 px-2.5 py-1 text-[10px] tracking-[0.12em] text-white/60 uppercase transition-colors hover:border-white/30 hover:text-white"
+            onMouseEnter={() => setCursor("link")}
+            onMouseLeave={resetCursor}
+          >
+            Open <ExternalLink size={11} />
+          </a>
+        ) : null}
+      </div>
+
+      <div className="relative aspect-[16/10] bg-[#080808]">
+        {canEmbed && isDesktop && visible ? (
+          <>
+            {!loaded ? (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="h-6 w-6 animate-spin rounded-full border border-white/10 border-t-[#7dd3fc]/70" />
+              </div>
+            ) : null}
+            <iframe
+              src={project.liveUrl}
+              title={`${project.title} live site`}
+              loading="lazy"
+              onLoad={() => setLoaded(true)}
+              className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${
+                loaded ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          </>
+        ) : project.image ? (
+          <Image
+            src={project.image}
+            alt={`${project.title} preview`}
+            fill
+            priority
+            sizes="(max-width: 900px) 100vw, 1200px"
+            quality={85}
+            className="object-cover object-top"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="font-[family-name:var(--font-display)] text-8xl font-semibold text-white/10">
+              {project.number}
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -124,71 +225,35 @@ function CaseStudy({
       if (reduced) return;
 
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from("[data-cs-kicker]", { y: 18, opacity: 0, duration: 0.6 })
-        .from("[data-cs-title]", { y: 70, opacity: 0, duration: 0.95 }, "-=0.3")
-        .from("[data-cs-lede]", { y: 26, opacity: 0, duration: 0.7 }, "-=0.55")
-        .from("[data-cs-meta]", { y: 18, opacity: 0, duration: 0.6 }, "-=0.45")
+      tl.from("[data-cs-kicker]", { y: 16, opacity: 0, duration: 0.5 })
+        .from("[data-cs-title]", { y: 50, opacity: 0, duration: 0.8 }, "-=0.25")
+        .from("[data-cs-lede]", { y: 20, opacity: 0, duration: 0.6 }, "-=0.45")
+        .from("[data-cs-meta]", { y: 16, opacity: 0, duration: 0.5 }, "-=0.4")
         .fromTo(
-          "[data-cs-media]",
-          { clipPath: "inset(18% 14% 18% 14% round 20px)", opacity: 0.35 },
-          {
-            clipPath: "inset(0% 0% 0% 0% round 20px)",
-            opacity: 1,
-            duration: 1.15,
-          },
-          "-=0.65",
-        )
-        .from(
-          "[data-cs-media-inner]",
-          { scale: 1.14, duration: 1.35, ease: "power2.out" },
-          "<",
+          "[data-cs-preview]",
+          { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9 },
+          "-=0.3",
         );
-
-      const media = document.querySelector("[data-cs-media-inner]");
-      if (media) {
-        gsap.to(media, {
-          yPercent: 8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-cs-media]",
-            start: "top 80px",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
 
       gsap.utils.toArray<HTMLElement>("[data-cs-block]").forEach((block) => {
         gsap.from(block, {
-          y: 32,
+          y: 26,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.7,
           ease: "power3.out",
           scrollTrigger: {
             trigger: block,
-            start: "top 88%",
+            start: "top 90%",
             toggleActions: "play none none none",
           },
         });
       });
 
-      gsap.from("[data-cs-highlight]", {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: "[data-cs-highlights]",
-          start: "top 88%",
-          toggleActions: "play none none none",
-        },
-      });
-
       gsap.from("[data-cs-next]", {
-        y: 44,
+        y: 36,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.8,
         ease: "power3.out",
         scrollTrigger: {
           trigger: "[data-cs-next]",
@@ -208,11 +273,11 @@ function CaseStudy({
       <CaseHeader title={project.title} />
 
       <main className="relative z-10">
-        <section className="relative pt-28 pb-12 md:pt-36 md:pb-16">
-          <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+        <section className="pt-28 pb-8 md:pt-36 md:pb-10">
+          <div className="mx-auto max-w-[1180px] px-5 md:px-8">
             <p
               data-cs-kicker
-              className="mb-5 text-[11px] tracking-[0.28em] text-white/50 uppercase"
+              className="mb-4 text-[11px] tracking-[0.26em] text-white/45 uppercase"
             >
               Work {project.number} / {String(total).padStart(2, "0")} ·{" "}
               {project.year}
@@ -220,42 +285,32 @@ function CaseStudy({
 
             <h1
               data-cs-title
-              className="max-w-4xl font-[family-name:var(--font-display)] text-[clamp(2.4rem,6.4vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.035em] text-[#f4f4f4]"
+              className="max-w-3xl font-[family-name:var(--font-display)] text-[clamp(2.2rem,5.4vw,4.2rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-[#f4f4f4]"
             >
               {project.title}
             </h1>
 
             <p
               data-cs-lede
-              className="mt-6 max-w-2xl text-[16px] leading-relaxed text-white/65 md:text-[17px]"
+              className="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/65 md:text-base"
             >
               {project.summary}
             </p>
 
             <div
               data-cs-meta
-              className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-6 border-t border-white/10 pt-6"
+              className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-white/10 pt-5"
             >
-              <div>
-                <p className="text-[10px] tracking-[0.22em] text-white/40 uppercase">
-                  Role
-                </p>
-                <p className="mt-1.5 text-sm text-white/80">{project.role}</p>
-              </div>
-              <div>
-                <p className="text-[10px] tracking-[0.22em] text-white/40 uppercase">
-                  Type
-                </p>
-                <p className="mt-1.5 text-sm text-white/80">{project.context}</p>
-              </div>
-              <div>
-                <p className="text-[10px] tracking-[0.22em] text-white/40 uppercase">
-                  Year
-                </p>
-                <p className="mt-1.5 text-sm text-white/80">{project.year}</p>
-              </div>
+              <p className="text-[13px] text-white/55">
+                <span className="text-white/35">Role </span>
+                {project.role}
+              </p>
+              <p className="text-[13px] text-white/55">
+                <span className="text-white/35">Type </span>
+                {project.context}
+              </p>
 
-              <div className="ml-auto flex flex-wrap items-center gap-3">
+              <div className="ml-auto flex flex-wrap items-center gap-2.5">
                 {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
@@ -265,7 +320,7 @@ function CaseStudy({
                     onMouseEnter={() => setCursor("button")}
                     onMouseLeave={resetCursor}
                   >
-                    Live site <ArrowUpRight size={14} />
+                    Live site <ArrowUpRight size={13} />
                   </a>
                 ) : (
                   <span className="rounded-full border border-white/12 px-4 py-2 text-[11px] tracking-[0.16em] text-white/45 uppercase">
@@ -290,115 +345,57 @@ function CaseStudy({
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-5 pb-16 md:px-8 md:pb-24">
-          <div
-            data-cs-media
-            className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-white/10 md:aspect-[16/9]"
-            style={{
-              background: `linear-gradient(145deg, ${project.accent}22, #0d0d0d 55%, #080808)`,
-            }}
-          >
-            <div data-cs-media-inner className="absolute inset-0">
-              {project.image ? (
-                <Image
-                  src={project.image}
-                  alt={`${project.title} preview`}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 1400px"
-                  quality={85}
-                  className="object-cover object-top"
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-[family-name:var(--font-display)] text-[10rem] font-semibold text-white/10">
-                    {project.number}
-                  </span>
-                </div>
-              )}
-            </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070707]/45 via-transparent to-black/10" />
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-[1120px] px-5 pb-20 md:px-8 md:pb-28">
-          <div className="grid gap-10 md:grid-cols-[190px_1fr] md:gap-16">
-            <div className="md:sticky md:top-28 md:h-fit">
-              <p className="text-[11px] tracking-[0.26em] text-white/40 uppercase">
-                Overview
-              </p>
-              <span
-                className="mt-3 block h-px w-10"
-                style={{ background: project.accent }}
-              />
-            </div>
-
-            <div className="space-y-10">
-              {project.sections.map((section) => (
-                <div key={section.heading} data-cs-block>
-                  <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[#f2f2f2] md:text-2xl">
-                    {section.heading}
-                  </h2>
-                  <p className="mt-3 text-[15px] leading-[1.75] text-white/65">
-                    {section.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section
-          data-cs-highlights
-          className="mx-auto max-w-[1120px] px-5 pb-20 md:px-8 md:pb-28"
+          data-cs-preview
+          className="mx-auto max-w-[1180px] px-5 pb-14 md:px-8 md:pb-20"
         >
-          <div className="grid gap-10 md:grid-cols-[190px_1fr] md:gap-16">
-            <div className="md:sticky md:top-28 md:h-fit">
-              <p className="text-[11px] tracking-[0.26em] text-white/40 uppercase">
-                What is inside
-              </p>
-              <span
-                className="mt-3 block h-px w-10"
-                style={{ background: project.accent }}
-              />
-            </div>
+          <LivePreview project={project} />
+          <p className="mt-3 text-[11px] tracking-[0.14em] text-white/35 uppercase">
+            {project.liveUrl
+              ? "Live preview · the real site running inside this page"
+              : "Not deployed yet · the code is on GitHub"}
+          </p>
+        </section>
 
-            <ul className="divide-y divide-white/8 border-y border-white/8">
-              {project.highlights.map((highlight, i) => (
+        <section className="mx-auto max-w-[1180px] px-5 pb-14 md:px-8 md:pb-20">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+            {project.sections.slice(0, 2).map((section) => (
+              <div key={section.heading} data-cs-block>
+                <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-[#f2f2f2] md:text-xl">
+                  {section.heading}
+                </h2>
+                <p className="mt-2.5 text-[14px] leading-[1.7] text-white/60">
+                  {section.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1180px] px-5 pb-14 md:px-8 md:pb-20">
+          <div data-cs-block className="border-t border-white/10 pt-6">
+            <p className="text-[11px] tracking-[0.24em] text-white/40 uppercase">
+              What is inside
+            </p>
+            <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {project.highlights.slice(0, 4).map((highlight) => (
                 <li
                   key={highlight}
-                  data-cs-highlight
-                  className="group flex items-start gap-5 py-5"
+                  className="flex items-start gap-3 text-[14px] leading-relaxed text-white/70"
                 >
-                  <span className="pt-1 font-mono text-[11px] text-white/35 tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-[15px] leading-relaxed text-white/75 transition-colors group-hover:text-white">
-                    {highlight}
-                  </span>
+                  <span
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full"
+                    style={{ background: project.accent }}
+                  />
+                  {highlight}
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-[1120px] px-5 pb-20 md:px-8 md:pb-28">
-          <div className="grid gap-10 md:grid-cols-[190px_1fr] md:gap-16">
-            <div>
-              <p className="text-[11px] tracking-[0.26em] text-white/40 uppercase">
-                Stack
-              </p>
-              <span
-                className="mt-3 block h-px w-10"
-                style={{ background: project.accent }}
-              />
-            </div>
-
-            <ul className="flex flex-wrap gap-2.5">
+            <ul className="mt-6 flex flex-wrap gap-2">
               {project.tech.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] tracking-[0.14em] text-white/75 uppercase"
+                  className="rounded-full border border-white/12 px-3 py-1 text-[10px] tracking-[0.14em] text-white/60 uppercase"
                 >
                   {tech}
                 </li>
@@ -407,25 +404,25 @@ function CaseStudy({
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-5 pb-24 md:px-8 md:pb-32">
+        <section className="mx-auto max-w-[1180px] px-5 pb-20 md:px-8 md:pb-28">
           <Link
             href={`/work/${next.id}`}
             data-cs-next
             data-cursor="open"
             data-cursor-label="OPEN"
-            className="group relative block overflow-hidden rounded-2xl border border-white/10"
+            className="group relative block overflow-hidden rounded-xl border border-white/10"
             onMouseEnter={() => setCursor("open", "OPEN")}
             onMouseLeave={resetCursor}
           >
-            <div className="relative aspect-[16/10] md:aspect-[21/9]">
+            <div className="relative aspect-[16/9] md:aspect-[21/9]">
               {next.image ? (
                 <Image
                   src={next.image}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 100vw, 1400px"
-                  quality={80}
-                  className="object-cover object-top opacity-55 transition-[transform,opacity] duration-700 group-hover:scale-[1.03] group-hover:opacity-80"
+                  sizes="(max-width: 768px) 100vw, 1180px"
+                  quality={78}
+                  className="object-cover object-top opacity-45 transition-[transform,opacity] duration-700 group-hover:scale-[1.03] group-hover:opacity-70"
                 />
               ) : (
                 <div
@@ -435,28 +432,25 @@ function CaseStudy({
                   }}
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-[#070707]/70 to-[#070707]/20" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-[#070707]/75 to-[#070707]/25" />
             </div>
 
-            <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-10">
-              <p className="text-[10px] tracking-[0.26em] text-white/50 uppercase">
+            <div className="absolute inset-0 flex flex-col justify-end p-5 md:p-8">
+              <p className="text-[10px] tracking-[0.24em] text-white/50 uppercase">
                 Next project · {next.number}
               </p>
-              <div className="mt-3 flex items-end justify-between gap-4">
-                <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.8rem,4vw,3.2rem)] font-semibold tracking-[-0.03em] text-[#f2f2f2]">
+              <div className="mt-2 flex items-end justify-between gap-4">
+                <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,3.4vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f2f2f2]">
                   {next.title}
                 </h2>
-                <span className="mb-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white/80 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1">
-                  <ArrowUpRight size={18} />
+                <span className="mb-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white/80 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1">
+                  <ArrowUpRight size={17} />
                 </span>
               </div>
-              <p className="mt-2 max-w-lg text-sm text-white/55">
-                {next.context} · {next.year}
-              </p>
             </div>
           </Link>
 
-          <div className="mt-8 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase">
+          <div className="mt-6 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase">
             <Link
               href="/#work"
               className="inline-flex items-center gap-2 text-white/55 transition-colors hover:text-white"

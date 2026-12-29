@@ -14,6 +14,7 @@ export type Project = {
   year: string;
   tech: string[];
   liveUrl?: string;
+  embeddable?: boolean;
   sourceUrl?: string;
   image?: string;
   accent: string;
@@ -38,6 +39,7 @@ const ordered: ProjectInput[] = [
     year: "2026",
     tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Zustand", "IndexedDB"],
     liveUrl: "https://abdalkarim-pharmacare.vercel.app",
+    embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/Dr.Abdalkarim-PharmaCare-System",
     image: "/projects/pharmacare.webp",
     accent: "#22c55e",
@@ -79,6 +81,7 @@ const ordered: ProjectInput[] = [
     year: "2026",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     liveUrl: "https://bench-store.vercel.app",
+    embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/bench-store",
     image: "/projects/bench.webp",
     accent: "#f4f1ea",
@@ -163,6 +166,7 @@ const ordered: ProjectInput[] = [
     year: "2025",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     liveUrl: "https://n0va-script.vercel.app",
+    embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/nova-script",
     image: "/projects/nova.webp",
     accent: "#38bdf8",
@@ -200,6 +204,7 @@ const ordered: ProjectInput[] = [
     year: "2025",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://sherif-ezzat.vercel.app",
+    embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/sherif-ezzat-sadaqah-jariyah",
     image: "/projects/sadaqah.webp",
     accent: "#5f8a6b",
@@ -236,6 +241,7 @@ const ordered: ProjectInput[] = [
     year: "2025",
     tech: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://mohamedkhaledcs.github.io/egypt-travel-guide/",
+    embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/egypt-travel-guide",
     image: "/projects/egypt.webp",
     accent: "#d8c3a5",
@@ -268,6 +274,7 @@ const ordered: ProjectInput[] = [
     year: "2025",
     tech: ["HTML", "CSS", "CSS Grid", "Flexbox"],
     liveUrl: "https://mohamedkhaledcs.github.io/grid-tech-store/",
+    embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/grid-tech-store",
     image: "/projects/grid.webp",
     accent: "#94a3b8",
@@ -300,6 +307,7 @@ const ordered: ProjectInput[] = [
     year: "2024",
     tech: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://mohamedkhaledcs.github.io/abohelmy-cafe/",
+    embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/abohelmy-cafe",
     image: "/projects/cafe.webp",
     accent: "#d4a373",
