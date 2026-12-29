@@ -89,7 +89,7 @@ export function Experience() {
               )}
 
               {item.rounds?.some((round) => round.detail) && (
-                <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+                <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                   {item.rounds.map((round) => (
                     <li
                       key={round.label}

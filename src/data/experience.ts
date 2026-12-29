@@ -50,12 +50,13 @@ export const experience: ExperienceItem[] = [
     organization: "Information Technology Institute",
     role: "Frontend Trainee",
     description:
-      "Three rounds of training at ITI, covering front-end development and software testing fundamentals.",
+      "Four rounds at ITI across testing, backend and frontend, the most recent one in frontend.",
     points: [],
     rounds: [
-      { label: "Round 1" },
-      { label: "Round 2" },
-      { label: "Round 3" },
+      { label: "Frontend", detail: "Latest" },
+      { label: "Frontend" },
+      { label: "Backend" },
+      { label: "Testing" },
     ],
     topics: ["React", "Testing", "Frontend"],
   },
