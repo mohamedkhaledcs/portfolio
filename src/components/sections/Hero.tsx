@@ -6,12 +6,25 @@ import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/animations/gsap";
 import { site } from "@/data/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+import { useIsTouch, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+
+const SPOT_REST = 190;
+const SPOT_OPEN = 1400;
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const duotoneRef = useRef<HTMLDivElement>(null);
+  const shockRef = useRef<HTMLDivElement>(null);
+
   const reduced = usePrefersReducedMotion();
-  const [photoOpen, setPhotoOpen] = useState(false);
+  const isTouch = useIsTouch();
+
+  const [hovered, setHovered] = useState(false);
+  const [locked, setLocked] = useState(false);
+
+  const active = hovered || locked;
 
   useGSAP(
     () => {
@@ -24,18 +37,10 @@ export function Hero() {
           { y: 80, opacity: 0, duration: 0.9, stagger: 0.08 },
           "-=0.35",
         )
-        .from(
-          "[data-hero-role]",
-          { y: 28, opacity: 0, duration: 0.7 },
-          "-=0.5",
-        )
+        .from("[data-hero-role]", { y: 28, opacity: 0, duration: 0.7 }, "-=0.5")
         .from("[data-hero-sub]", { y: 20, opacity: 0, duration: 0.6 }, "-=0.45")
         .from("[data-hero-cta]", { y: 16, opacity: 0, duration: 0.55 }, "-=0.3")
-        .from(
-          "[data-hero-visual]",
-          { opacity: 0, duration: 0.8 },
-          "-=0.85",
-        )
+        .from("[data-hero-visual]", { opacity: 0, duration: 0.8 }, "-=0.85")
         .from(
           "[data-hero-float]",
           { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 },
@@ -73,9 +78,9 @@ export function Hero() {
         "[data-hero-kenburns]",
         { scale: 1.02, xPercent: 0.6, yPercent: -0.6 },
         {
-          scale: 1.09,
-          xPercent: -1.4,
-          yPercent: 1.4,
+          scale: 1.08,
+          xPercent: -1.2,
+          yPercent: 1.2,
           duration: 18,
           ease: "sine.inOut",
           yoyo: true,
@@ -99,8 +104,6 @@ export function Hero() {
           immediateRender: false,
         },
       );
-
-
 
       const floats = gsap.utils.toArray<HTMLElement>("[data-hero-float]");
       floats.forEach((el, i) => {
@@ -169,6 +172,152 @@ export function Hero() {
     },
     { scope: sectionRef, dependencies: [reduced] },
   );
+
+  // Touch devices have no pointer, so the spotlight drifts on its own.
+  useGSAP(
+    () => {
+      if (reduced || !isTouch) return;
+      const node = duotoneRef.current;
+      if (!node) return;
+
+      const orbit = { angle: -35 };
+      const tween = gsap.to(orbit, {
+        angle: 325,
+        duration: 16,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        onUpdate: () => {
+          const x = 50 + Math.cos((orbit.angle * Math.PI) / 180) * 26;
+          const y = 46 + Math.sin((orbit.angle * Math.PI) / 180) * 20;
+          node.style.setProperty("--mx", `${x}%`);
+          node.style.setProperty("--my", `${y}%`);
+        },
+      });
+
+      return () => {
+        tween.kill();
+      };
+    },
+    { scope: photoRef, dependencies: [reduced, isTouch] },
+  );
+
+  const setSpot = (radius: number) => {
+    const node = duotoneRef.current;
+    if (!node) return;
+    gsap.to(node, {
+      "--spot-r": `${radius}px`,
+      duration: 0.9,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reduced || isTouch) return;
+    const node = photoRef.current;
+    const tilt = tiltRef.current;
+    const duo = duotoneRef.current;
+    if (!node) return;
+
+    const rect = node.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+
+    if (duo) {
+      duo.style.setProperty("--mx", `${px * 100}%`);
+      duo.style.setProperty("--my", `${py * 100}%`);
+    }
+
+    if (tilt) {
+      gsap.to(tilt, {
+        rotateY: (px - 0.5) * 16,
+        rotateX: -(py - 0.5) * 12,
+        duration: 0.55,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+    }
+  };
+
+  const onPointerEnter = () => {
+    if (reduced) return;
+    setHovered(true);
+    setSpot(240);
+    const tilt = tiltRef.current;
+    if (tilt) {
+      gsap.to(tilt, { scale: 1.015, duration: 0.6, ease: "power2.out" });
+    }
+  };
+
+  const resetPhoto = () => {
+    setHovered(false);
+    setLocked(false);
+    setSpot(SPOT_REST);
+    const tilt = tiltRef.current;
+    if (tilt) {
+      gsap.to(tilt, {
+        rotateX: 0,
+        rotateY: 0,
+        scale: 1,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+    }
+    const duo = duotoneRef.current;
+    if (duo) {
+      duo.style.setProperty("--mx", "50%");
+      duo.style.setProperty("--my", "42%");
+    }
+  };
+
+  const onPointerLeave = () => {
+    resetPhoto();
+  };
+
+  const onPhotoClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const next = !locked;
+    setLocked(next);
+    setSpot(next ? SPOT_OPEN : 240);
+
+    const tilt = tiltRef.current;
+    if (tilt && !reduced) {
+      gsap.to(tilt, {
+        rotateX: 0,
+        rotateY: 0,
+        scale: next ? 1.03 : 1.015,
+        duration: 0.7,
+        ease: "power3.out",
+      });
+    }
+
+    const shock = shockRef.current;
+    const node = photoRef.current;
+    if (shock && node && !reduced) {
+      const rect = node.getBoundingClientRect();
+      gsap.set(shock, {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top,
+        scale: 0.15,
+        opacity: 0.85,
+      });
+      gsap.to(shock, {
+        scale: 2.6,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power2.out",
+      });
+    }
+  };
+
+  const onPhotoKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      const next = !locked;
+      setLocked(next);
+      setSpot(next ? SPOT_OPEN : SPOT_REST);
+    }
+  };
 
   return (
     <section
@@ -267,35 +416,71 @@ export function Hero() {
           </div>
 
           <div
+            ref={photoRef}
             data-hero-photo
             role="button"
             tabIndex={0}
-            aria-pressed={photoOpen}
-            aria-label={
-              photoOpen
-                ? "Close the photo details"
-                : "Open the photo details"
-            }
-            onClick={() => setPhotoOpen((value) => !value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                setPhotoOpen((value) => !value);
-              }
-            }}
-            className="group/photo relative h-full w-full cursor-pointer overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] transition-[border-color,box-shadow] duration-500 will-change-transform hover:border-white/25 focus-visible:border-white/40"
+            aria-pressed={locked}
+            aria-label={locked ? "Reset the photo" : "Reveal the photo"}
+            onClick={onPhotoClick}
+            onKeyDown={onPhotoKeyDown}
+            onPointerEnter={onPointerEnter}
+            onPointerMove={onPointerMove}
+            onPointerLeave={onPointerLeave}
+            style={{ perspective: "1100px" }}
+            className="relative h-full w-full cursor-pointer overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] transition-[border-color] duration-500 will-change-transform hover:border-white/25 focus-visible:border-white/40"
           >
-            <div data-hero-kenburns className="absolute inset-0 will-change-transform">
-              <Image
-                src="/images/mohamed/hero.webp"
-                alt={`${site.name}, frontend developer`}
-                fill
-                priority
-                sizes="(max-width: 768px) 85vw, 460px"
-                quality={86}
-                className="object-cover object-[50%_18%] transition-transform duration-[1200ms] ease-out group-hover/photo:scale-[1.045]"
+            <div
+              ref={tiltRef}
+              className="absolute inset-0 [transform-style:preserve-3d] will-change-transform"
+            >
+              <div data-hero-kenburns className="absolute inset-0">
+                <Image
+                  src="/images/mohamed/hero.webp"
+                  alt={`${site.name}, frontend developer`}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 85vw, 460px"
+                  quality={86}
+                  className="object-cover object-[50%_18%]"
+                />
+              </div>
+
+              <div
+                ref={duotoneRef}
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  "--mx": "50%",
+                  "--my": "42%",
+                  "--spot-r": `${SPOT_REST}px`,
+                  WebkitMaskImage:
+                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.72) 46%, transparent 74%)",
+                  maskImage:
+                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.72) 46%, transparent 74%)",
+                } as React.CSSProperties}
+              >
+                <Image
+                  src="/images/mohamed/hero.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 85vw, 460px"
+                  quality={80}
+                  className="object-cover object-[50%_18%]"
+                  style={{
+                    filter:
+                      "grayscale(1) contrast(1.35) brightness(1.05) sepia(0.45) hue-rotate(150deg) saturate(2.6)",
+                  }}
+                />
+              </div>
+
+              <div
+                ref={shockRef}
+                aria-hidden
+                className="pointer-events-none absolute top-0 left-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#7dd3fc]/70 opacity-0"
               />
             </div>
+
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070707]/70 via-transparent to-black/10" />
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_15%,rgba(255,255,255,0.10),transparent_55%)]" />
 
@@ -314,42 +499,6 @@ export function Hero() {
             </div>
 
             <div
-              className={`pointer-events-none absolute inset-0 z-20 bg-[#050505] transition-opacity duration-500 ${
-                photoOpen ? "opacity-55" : "opacity-0"
-              }`}
-              aria-hidden
-            />
-
-            <div
-              className={`pointer-events-none absolute inset-x-0 bottom-0 z-30 p-4 transition-all duration-500 ease-out md:p-5 ${
-                photoOpen
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-5 opacity-0"
-              }`}
-            >
-              <div className="rounded-xl border border-white/15 bg-[#0a0a0a]/88 p-4 backdrop-blur-md">
-                <p className="text-[10px] tracking-[0.22em] text-[#7dd3fc]/85 uppercase">
-                  Frontend Developer
-                </p>
-                <p className="mt-1.5 font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-[#f4f4f4]">
-                  Open to frontend roles
-                </p>
-                <p className="mt-1 text-[12px] text-white/55">
-                  React, Next.js, TypeScript · Obour, Egypt
-                </p>
-              </div>
-            </div>
-
-            <div
-              className={`pointer-events-none absolute bottom-4 left-4 z-30 hidden rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] text-white/70 uppercase backdrop-blur-sm transition-opacity duration-300 md:block ${
-                photoOpen ? "opacity-0" : "opacity-100"
-              }`}
-              aria-hidden
-            >
-              Click for details
-            </div>
-
-            <div
               data-hero-sweep
               className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[55%] opacity-0"
               style={{
@@ -358,6 +507,15 @@ export function Hero() {
               }}
               aria-hidden
             />
+
+            <div
+              className={`pointer-events-none absolute right-4 bottom-4 z-30 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase backdrop-blur-sm transition-all duration-500 ${
+                active ? "opacity-0" : "opacity-100"
+              } ${isTouch ? "text-white/55" : "hidden md:block text-white/70"}`}
+              aria-hidden
+            >
+              Click the photo
+            </div>
           </div>
 
           <div
