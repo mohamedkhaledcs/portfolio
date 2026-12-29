@@ -67,8 +67,6 @@ export function Navigation() {
           <div className="flex items-center gap-3">
             <a
               href={site.resume}
-              target="_blank"
-              rel="noreferrer"
               className="hidden rounded-full border border-white/18 px-4 py-1.5 text-[11px] font-medium tracking-[0.18em] text-[#f2f2f2] uppercase transition-[border-color,box-shadow,background] duration-300 hover:border-[#7dd3fc]/45 hover:bg-white/4 hover:shadow-[0_0_24px_rgba(125,211,252,0.12)] md:inline-flex"
               data-cursor="button"
               onMouseEnter={() => setCursor("button")}
@@ -122,8 +120,6 @@ export function Navigation() {
 
           <a
             href={site.resume}
-            target="_blank"
-            rel="noreferrer"
             onClick={() => setOpen(false)}
             className="inline-flex w-fit rounded-full border border-white/18 px-5 py-2.5 text-xs tracking-[0.2em] text-[#f2f2f2] uppercase"
           >
