@@ -4,7 +4,10 @@ export const site = {
   education: "Computer Science student",
   graduation: "Class of 2027",
   location: "Obour, Egypt",
-  tagline: "Computer Science student focused on frontend development.",
+  tagline:
+    "Computer Science student building web apps with React and Next.js. Clean interfaces, fast pages, and projects that actually ship.",
+  intro:
+    "I build front ends that feel calm to use: fast pages, clear structure, and details that hold up when you look closer.",
   email: "mohamedkhaledcs@gmail.com",
   resume: "/resume",
   socials: {

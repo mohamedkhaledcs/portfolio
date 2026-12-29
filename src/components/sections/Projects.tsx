@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { IconGithub } from "@/components/ui/SocialIcons";
 import { gsap, useGSAP, ScrollTrigger } from "@/animations/gsap";
@@ -25,40 +26,52 @@ function ProjectMedia({
         data-project-media
         className="absolute inset-0 origin-center scale-105"
       >
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage: `radial-gradient(circle at 20% 20%, ${project.accent}55, transparent 42%), radial-gradient(circle at 80% 70%, ${project.accent}22, transparent 45%)`,
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.18]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-            maskImage:
-              "radial-gradient(ellipse at center, black 30%, transparent 80%)",
-          }}
-        />
-        <div className="absolute top-5 left-5 h-10 w-10 border border-white/15" />
-        <div className="absolute right-5 bottom-5 h-8 w-16 border border-white/12" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span
-            data-project-number
-            className="font-[family-name:var(--font-display)] text-6xl font-semibold text-white/[0.12] md:text-7xl"
-          >
-            {project.number}
-          </span>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0d0d0d] to-transparent" />
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={`${project.title} preview`}
+            fill
+            sizes="(max-width: 768px) 80vw, 460px"
+            quality={82}
+            className="object-cover object-top"
+          />
+        ) : (
+          <>
+            <div
+              className="absolute inset-0 opacity-40"
+              style={{
+                backgroundImage: `radial-gradient(circle at 20% 20%, ${project.accent}55, transparent 42%), radial-gradient(circle at 80% 70%, ${project.accent}22, transparent 45%)`,
+              }}
+            />
+            <div
+              className="absolute inset-0 opacity-[0.18]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+                backgroundSize: "28px 28px",
+                maskImage:
+                  "radial-gradient(ellipse at center, black 30%, transparent 80%)",
+              }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span
+                data-project-number
+                className="font-[family-name:var(--font-display)] text-6xl font-semibold text-white/[0.12] md:text-7xl"
+              >
+                {project.number}
+              </span>
+            </div>
+          </>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d]/85 via-transparent to-black/10" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0d0d0d] to-transparent" />
       </div>
-      <p className="absolute top-4 left-4 text-[10px] tracking-[0.2em] text-white/55 uppercase">
-        {project.context.split("·")[0]?.trim() || "Project"}
+      <p className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-[10px] tracking-[0.2em] text-white/75 uppercase backdrop-blur-sm">
+        {project.context.split("\u00b7")[0]?.trim() || "Project"}
       </p>
       <span
         data-project-arrow
-        className="absolute right-4 bottom-4 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-white/15 text-white/0 opacity-0"
+        className="absolute right-4 bottom-4 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white/0 opacity-0 backdrop-blur-sm"
         aria-hidden
       >
         <ArrowUpRight size={14} />
@@ -128,8 +141,8 @@ function ProjectCard({
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     gsap.to(cardRef.current, {
-      rotateY: x * 5,
-      rotateX: -y * 3.5,
+      rotateY: x * 3.2,
+      rotateX: -y * 2.2,
       transformPerspective: 900,
       duration: 0.4,
       ease: "power2.out",
@@ -163,7 +176,7 @@ function ProjectCard({
     if (reduced || !cardRef.current) return;
     const arrow = cardRef.current.querySelector("[data-project-arrow]");
     gsap.to(cardRef.current, {
-      y: -10,
+      y: -8,
       borderColor: "rgba(255,255,255,0.22)",
       duration: 0.35,
       ease: "power2.out",
@@ -228,7 +241,9 @@ function ProjectCard({
           <span className="text-[11px] tracking-[0.2em] text-white/70 uppercase">
             {project.number} / {String(projects.length).padStart(2, "0")}
           </span>
-          <span className="text-[11px] text-white/65">{project.context}</span>
+          <span className="text-[11px] text-white/65">
+            {project.context} · {project.year}
+          </span>
         </div>
 
         <h3

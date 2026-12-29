@@ -1,31 +1,47 @@
-# Mohamed Khaled — Portfolio
+# Mohamed Khaled | Portfolio
 
-Premium cinematic personal portfolio built with Next.js, GSAP, and Lenis.
+A calm, cinematic portfolio for Mohamed Khaled, a frontend developer and Computer Science student in Obour, Egypt.
 
-## Run
+Live: https://mohamed-khaled-portfolio.vercel.app
+
+## Stack
+
+- Next.js App Router with TypeScript
+- Tailwind CSS v4
+- GSAP with ScrollTrigger and `@gsap/react`
+- Lenis smooth scrolling
+- `next/image` for every photo and project preview
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000.
 
-## Update your content
+```bash
+npm run build
+npm start
+```
 
-Edit these files:
+## Edit the content
 
-- `src/data/site.ts` — name, links, email, resume
-- `src/data/projects.ts` — projects, live/source URLs
-- `src/data/journey.ts` — timeline
-- `src/data/experience.ts` — roles
-- `src/data/skills.ts` — stack + CS foundations
+- `src/data/site.ts`: name, links, email, resume, tagline
+- `src/data/projects.ts`: projects, ordered best to least, with live and source links
+- `src/data/journey.ts`: the timeline
+- `src/data/experience.ts`: roles and training
+- `src/data/skills.ts`: stack, CS foundations, current focus
 
-Add project screenshots under `public/images/projects/` when ready, then wire them in `Projects.tsx`.
+Project previews live in `public/projects` as WebP, at 1280 by 800. Photos live in `public/images/mohamed`.
 
-## Stack
+## Sections
 
-- Next.js App Router + TypeScript
-- Tailwind CSS
-- GSAP + ScrollTrigger + `@gsap/react`
-- Lenis smooth scrolling
+Hero, About, Journey, Work, Stack, Experience, Contact, plus a printable `/resume` page.
+
+## Notes
+
+- Every animation respects `prefers-reduced-motion`.
+- The work gallery scrolls horizontally on desktop and snaps on mobile.
+- The site has no em dashes anywhere, on purpose.

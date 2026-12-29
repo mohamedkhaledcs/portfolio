@@ -1,10 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { gsap, useGSAP } from "@/animations/gsap";
-import { stack } from "@/data/skills";
-import { site } from "@/data/site";
+import { buildNotes, stack } from "@/data/skills";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
 export function Stack() {
@@ -73,27 +71,23 @@ export function Stack() {
 
           <div
             data-stack-portrait
-            className="relative mt-12 hidden max-w-[240px] lg:block"
+            className="relative mt-12 hidden max-w-[280px] lg:block"
           >
             <div className="absolute -inset-3 -rotate-3 rounded-2xl border border-white/8 bg-white/[0.02]" />
-            <div className="group relative aspect-[4/5] rotate-2 overflow-hidden rounded-2xl border border-white/12 bg-[#0c0c0c] shadow-[0_30px_70px_rgba(0,0,0,0.45)] transition-transform duration-500 hover:rotate-0">
-              <Image
-                src="/images/portraits/stack-glasses.png"
-                alt={`${site.name} wearing glasses`}
-                fill
-                sizes="240px"
-                quality={80}
-                className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070707]/70 via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="text-[10px] tracking-[0.2em] text-white/55 uppercase">
-                  Personality
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/90">
-                  Tools shape ideas.
-                </p>
-              </div>
+            <div className="relative rotate-1 rounded-2xl border border-white/12 bg-[#0c0c0c] p-5 shadow-[0_30px_70px_rgba(0,0,0,0.45)]">
+              <p className="text-[10px] tracking-[0.24em] text-white/45 uppercase">
+                Current focus
+              </p>
+              <p className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[#f2f2f2]">
+                {buildNotes.building}
+              </p>
+              <p className="mt-2 text-sm text-white/55">
+                {buildNotes.learning}
+              </p>
+              <div className="mt-5 h-px w-full bg-white/10" />
+              <p className="mt-4 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/90">
+                Tools shape ideas.
+              </p>
             </div>
           </div>
         </div>

@@ -1,10 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { gsap, useGSAP } from "@/animations/gsap";
 import { journey } from "@/data/journey";
-import { site } from "@/data/site";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
 export function Journey() {
@@ -71,16 +69,38 @@ export function Journey() {
           </div>
 
           <div className="relative mt-12 hidden max-w-sm lg:block">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/8">
-              <Image
-                src="/images/portraits/hero.png"
-                alt={`${site.name} looking ahead`}
-                fill
-                sizes="30vw"
-                className="object-cover object-top opacity-90"
-              />
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm">
+              <p className="text-[10px] tracking-[0.24em] text-white/45 uppercase">
+                Right now
+              </p>
+              <ul className="mt-4 space-y-3 text-sm text-white/70">
+                <li className="flex items-baseline justify-between gap-4">
+                  <span className="text-white/45">Building</span>
+                  <span className="text-right text-[#ececec]">
+                    Frontend projects
+                  </span>
+                </li>
+                <li className="flex items-baseline justify-between gap-4">
+                  <span className="text-white/45">Learning</span>
+                  <span className="text-right text-[#ececec]">
+                    Next.js and motion
+                  </span>
+                </li>
+                <li className="flex items-baseline justify-between gap-4">
+                  <span className="text-white/45">Open to</span>
+                  <span className="text-right text-[#ececec]">
+                    Frontend roles
+                  </span>
+                </li>
+                <li className="flex items-baseline justify-between gap-4">
+                  <span className="text-white/45">Based in</span>
+                  <span className="text-right text-[#ececec]">
+                    Obour, Egypt
+                  </span>
+                </li>
+              </ul>
             </div>
-            <p className="absolute -right-4 bottom-8 rotate-[-6deg] font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/80">
+            <p className="absolute -right-3 -bottom-6 rotate-[-6deg] font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/80">
               Progress, not perfection.
             </p>
           </div>

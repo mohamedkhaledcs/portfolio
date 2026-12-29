@@ -21,14 +21,22 @@ const hand = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Mohamed Khaled — Frontend Developer",
+  title: "Mohamed Khaled | Frontend Developer",
   description:
-    "Portfolio of Mohamed Khaled — Computer Science student and Frontend Developer based in Obour, Egypt.",
+    "Portfolio of Mohamed Khaled, a Computer Science student and frontend developer in Obour, Egypt, building web apps with React and Next.js.",
   openGraph: {
-    title: "Mohamed Khaled — Frontend Developer",
+    title: "Mohamed Khaled | Frontend Developer",
     description:
-      "A cinematic personal portfolio exploring work, craft, and frontend development.",
+      "A calm, cinematic portfolio: React and Next.js projects, live links, and the work behind them.",
     type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mohamed Khaled | Frontend Developer",
+    description:
+      "A calm, cinematic portfolio: React and Next.js projects, live links, and the work behind them.",
+    images: ["/og.jpg"],
   },
 };
 

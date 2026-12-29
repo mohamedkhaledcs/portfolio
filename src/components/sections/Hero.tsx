@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/animations/gsap";
 import { site } from "@/data/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { Portrait } from "@/components/ui/Portrait";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
 export function Hero() {
@@ -72,17 +72,38 @@ export function Hero() {
 
       section.addEventListener("mousemove", onMove);
 
-      gsap.to("[data-hero-visual]", {
-        yPercent: 10,
-        opacity: 0.45,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
+      // The photo stays with you: it drifts and settles instead of fading out.
+      gsap.fromTo(
+        "[data-hero-photo]",
+        { yPercent: 0, scale: 1 },
+        {
+          yPercent: -8,
+          scale: 1.04,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
         },
-      });
+      );
+
+      gsap.fromTo(
+        "[data-hero-glow]",
+        { opacity: 0.55 },
+        {
+          opacity: 0.9,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+          },
+        },
+      );
 
       return () => {
         section.removeEventListener("mousemove", onMove);
@@ -151,20 +172,26 @@ export function Hero() {
               Student
             </div>
             <div>
-              <div className="mb-1 text-white/75">∞</div>
-              Still learning
+              <div className="mb-1 text-white/75">8</div>
+              Live projects
             </div>
           </div>
         </div>
 
         <div
           data-hero-visual
-          className="relative mx-auto aspect-[4/5] w-full max-w-[480px] md:max-w-none"
+          className="relative mx-auto aspect-[4/5] w-full max-w-[460px] md:max-w-none"
         >
+          <div
+            data-hero-glow
+            className="pointer-events-none absolute -inset-6 rounded-[2.6rem] bg-[radial-gradient(ellipse_at_60%_25%,rgba(125,211,252,0.22),transparent_62%)] blur-2xl"
+            aria-hidden
+          />
+
           <div
             data-hero-float
             data-depth="0.7"
-            className="absolute top-[12%] left-[-4%] z-10 hidden rounded-xl border border-white/12 bg-[#0c0c0c]/85 px-3 py-2 font-mono text-[10px] text-white/55 backdrop-blur-md md:block"
+            className="absolute top-[10%] left-[-4%] z-20 hidden rounded-xl border border-white/12 bg-[#0c0c0c]/85 px-3 py-2 font-mono text-[10px] text-white/55 backdrop-blur-md md:block"
           >
             {`const developer = {`}
             <br />
@@ -176,22 +203,32 @@ export function Hero() {
           <div
             data-hero-float
             data-depth="1.1"
-            className="absolute top-[8%] right-[2%] z-10 rotate-3 rounded-lg border border-white/12 bg-white/[0.045] px-3 py-2 text-[10px] tracking-[0.14em] text-white/55 uppercase backdrop-blur-sm"
+            className="absolute top-[6%] right-[2%] z-20 rotate-3 rounded-lg border border-white/12 bg-white/[0.045] px-3 py-2 text-[10px] tracking-[0.14em] text-white/55 uppercase backdrop-blur-sm"
           >
-            Ideas · Projects · Craft
+            React · Next.js · Craft
           </div>
 
-          <Portrait
-            src="/images/portraits/hero.png"
-            alt={`${site.name}, Frontend Developer`}
-            priority
-            className="h-full w-full"
-          />
+          <div
+            data-hero-photo
+            className="relative h-full w-full overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] will-change-transform"
+          >
+            <Image
+              src="/images/mohamed/hero.webp"
+              alt={`${site.name}, frontend developer`}
+              fill
+              priority
+              sizes="(max-width: 768px) 85vw, 460px"
+              quality={86}
+              className="object-cover object-[50%_22%]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070707]/70 via-transparent to-black/10" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_15%,rgba(255,255,255,0.10),transparent_55%)]" />
+          </div>
 
           <p
             data-hero-float
             data-depth="0.9"
-            className="pointer-events-none absolute right-[6%] bottom-[14%] z-10 -rotate-2 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/90 md:text-xl"
+            className="pointer-events-none absolute right-[6%] bottom-[10%] z-20 -rotate-2 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/90 md:text-xl"
           >
             Turn ideas into interfaces
           </p>

@@ -8,6 +8,7 @@ import { ContextMenu } from "@/components/layout/ContextMenu";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { Navigation } from "@/components/layout/Navigation";
 import { PageLoader } from "@/components/layout/PageLoader";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SmoothScroller } from "@/components/layout/SmoothScroller";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
@@ -39,6 +40,7 @@ export function PortfolioExperience() {
         <AmbientBackground />
         <CustomCursor />
         <ContextMenu />
+        <ScrollProgress />
         <Navigation />
         <main
           className={`relative z-10 transition-opacity duration-700 ${

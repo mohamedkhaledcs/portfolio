@@ -116,11 +116,11 @@ export function Contact() {
           <div className="relative rotate-2 overflow-hidden rounded-2xl border border-white/12 bg-[#111] p-3 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#0a0a0a]">
               <Image
-                src="/images/portraits/hero.png"
+                src="/images/mohamed/contact.webp"
                 alt={`${site.name}`}
                 fill
                 sizes="360px"
-                className="object-cover object-top"
+                className="object-cover object-[50%_22%]"
               />
             </div>
             <p className="mt-3 px-1 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/85">

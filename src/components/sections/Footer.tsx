@@ -19,12 +19,12 @@ export function Footer() {
     <footer className="relative z-10 overflow-hidden border-t border-white/10">
       <div className="relative min-h-[340px] md:min-h-[420px]">
         <Image
-          src="/images/portraits/about-profile.png"
+          src="/images/mohamed/wide.webp"
           alt=""
           fill
           sizes="100vw"
           quality={75}
-          className="object-cover object-[50%_18%] opacity-[0.32] scale-105"
+          className="object-cover object-[50%_30%] opacity-[0.28] scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070707] via-[#070707]/80 to-[#070707]/45" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,transparent_20%,rgba(7,7,7,0.55)_75%)]" />

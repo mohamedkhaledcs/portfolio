@@ -1,11 +1,10 @@
-
-
 export type Project = {
   id: string;
   number: string;
   title: string;
   description: string;
   context: string;
+  year: string;
   tech: string[];
   liveUrl?: string;
   sourceUrl?: string;
@@ -13,126 +12,117 @@ export type Project = {
   accent: string;
 };
 
+// Ordered best to least, so the gallery opens on the strongest work.
 export const projects: Project[] = [
   {
-    id: "restaurant-app",
-    number: "01",
-    title: "Restaurant",
-    description:
-      "A restaurant-focused web application built around a practical service and ordering experience.",
-    context: "Full-stack · Academic / Practice",
-    tech: ["C#", "ASP.NET MVC", ".NET"],
-    sourceUrl: "https://github.com/Hussein-Hashiem/Restaurant",
-    image: "/projects/restaurant.webp",
-    accent: "#3b82f6",
-  },
-
-  {
-    id: "electronic-devices-ecommerce",
-    number: "02",
-    title: "Electronic Devices Ecommerce",
-    description:
-      "An electronics ecommerce experience focused on product browsing, catalog structure, and a polished shopping flow.",
-    context: "Frontend · Ecommerce",
-    tech: ["HTML", "CSS", "JavaScript", "Bootstrap 5"],
-    sourceUrl:
-      "https://github.com/mohamedkhaledcs/Electronic-Devices-Ecommerce",
-    image: "/projects/electronic-devices-ecommerce.webp",
-    accent: "#38bdf8",
-  },
-
-  {
-    id: "sadaqah-jariyah",
-    number: "03",
-    title: "Sadaqah Jariyah",
-    description:
-      "A donation-focused web experience designed around clarity, trust, and a simple giving flow.",
-    context: "Frontend · Community",
-    tech: ["Next.js", "TypeScript", "CSS"],
-    sourceUrl:
-      "https://github.com/mohamedkhaledcs/sherif-ezzat-sadaqah-jariyah",
-    liveUrl: "https://sherif-ezzat.vercel.app",
-    image: "/projects/sadaqah-jariyah.webp",
-    accent: "#22c55e",
-  },
-
-  {
-    id: "abohelmy-cafe",
-    number: "04",
-    title: "Abohelmy Cafe",
-    description:
-      "A cafe website focused on visual presentation, menu structure, and a warm branded experience.",
-    context: "Frontend · Client-style",
-    tech: ["HTML", "CSS", "JavaScript"],
-    sourceUrl: "https://github.com/mohamedkhaledcs/abohelmy-cafe",
-    image: "/projects/abohelmy-cafe.webp",
-    accent: "#d4a373",
-  },
-
-  {
     id: "pharmacare",
-    number: "05",
+    number: "01",
     title: "Dr. Abdalkarim PharmaCare",
     description:
-      "A full-stack pharmacy management system with ordering, POS, admin tools, authentication, and offline support.",
-    context: "Full-stack · Management System",
-    tech: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Supabase",
-      "PostgreSQL",
-      "Zustand",
-      "IndexedDB",
-    ],
-    sourceUrl:
-      "https://github.com/mohamedkhaledcs/Dr.Abdalkarim-PharmaCare-System",
-    image: "/projects/pharmacare.webp",
-    accent: "#06b6d4",
+      "A complete pharmacy system for a working pharmacy in Egypt: online ordering, WhatsApp orders, a cashier screen, an admin dashboard, role based access, and an offline mode that keeps selling when the connection drops.",
+    context: "Full stack · Client work",
+    year: "2026",
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Zustand", "IndexedDB"],
+    liveUrl: "https://abdalkarim-pharmacare.vercel.app",
+    sourceUrl: "https://github.com/mohamedkhaledcs/Dr.Abdalkarim-PharmaCare-System",
+    image: "/projects/pharmacare-cover.webp",
+    accent: "#22c55e",
   },
-
   {
-    id: "abo-alfadl-portfolio",
-    number: "06",
-    title: "Abo Alfadl Portfolio",
+    id: "bench-store",
+    number: "02",
+    title: "BENCH Store",
     description:
-      "A modern responsive portfolio exploring personal identity, content structure, and clean interface design.",
-    context: "Frontend · Portfolio",
-    tech: ["HTML", "CSS"],
-    sourceUrl:
-      "https://github.com/mohamedkhaledcs/abo-alfadl-portfolio",
-    liveUrl: "https://abo-alfadl-portfolio.vercel.app",
-    image: "/projects/abo-alfadl-portfolio.webp",
-    accent: "#e2e8f0",
+      "A desk setup storefront with 695 real products and 52 categories: search, filters, compare, wishlist, cart, checkout, order tracking, an admin panel, dark mode, and full Arabic and English switching.",
+    context: "Frontend · Ecommerce",
+    year: "2026",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    liveUrl: "https://bench-store.vercel.app",
+    sourceUrl: "https://github.com/mohamedkhaledcs/bench-store",
+    image: "/projects/bench.webp",
+    accent: "#f4f1ea",
   },
-
+  {
+    id: "nova-script",
+    number: "03",
+    title: "NovaScript",
+    description:
+      "A space mission simulator where you design a spacecraft, spend resources, and live with the engineering decisions you make. Built for a competition, bilingual, and playable offline.",
+    context: "Frontend · Game",
+    year: "2025",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    liveUrl: "https://n0va-script.vercel.app",
+    sourceUrl: "https://github.com/mohamedkhaledcs/nova-script",
+    image: "/projects/nova.webp",
+    accent: "#38bdf8",
+  },
+  {
+    id: "sadaqah-jariyah",
+    number: "04",
+    title: "Sadaqah Jariyah",
+    description:
+      "A memorial charity site built for a real family: Quran verses, duas, and daily remembrances, in Arabic RTL with a calm, respectful reading experience.",
+    context: "Frontend · Client work",
+    year: "2025",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://sherif-ezzat.vercel.app",
+    sourceUrl: "https://github.com/mohamedkhaledcs/sherif-ezzat-sadaqah-jariyah",
+    image: "/projects/sadaqah.webp",
+    accent: "#5f8a6b",
+  },
+  {
+    id: "learncs",
+    number: "05",
+    title: "LearnCS",
+    description:
+      "A bilingual Computer Science learning platform: 9 paths, 40 concepts, 480 questions, and 19 interactive visualizers, with a Next.js front end and an ASP.NET Core backend over PostgreSQL.",
+    context: "Full stack · Education",
+    year: "2025",
+    tech: ["Next.js", "TypeScript", "ASP.NET Core", "C#", "PostgreSQL"],
+    sourceUrl: "https://github.com/mohamedkhaledcs/LearnCS",
+    image: "/projects/learncs-cover.webp",
+    accent: "#7dd3fc",
+  },
+  {
+    id: "egypt-travel-guide",
+    number: "06",
+    title: "Egypt Travel Guide",
+    description:
+      "A bilingual travel guide to Egypt with places, food, activities and itineraries, plus a light and dark theme and a fully static build on GitHub Pages.",
+    context: "Frontend · Content",
+    year: "2025",
+    tech: ["HTML", "CSS", "JavaScript"],
+    liveUrl: "https://mohamedkhaledcs.github.io/egypt-travel-guide/",
+    sourceUrl: "https://github.com/mohamedkhaledcs/egypt-travel-guide",
+    image: "/projects/egypt.webp",
+    accent: "#d8c3a5",
+  },
   {
     id: "grid-tech-store",
     number: "07",
     title: "Grid Tech Store",
     description:
-      "A responsive tech store exploring product grids, CSS layouts, hover effects, animations, and responsive design.",
-    context: "Frontend · Ecommerce",
-    tech: ["HTML", "CSS", "CSS Grid", "Flexbox", "CSS Animations"],
-    sourceUrl:
-      "https://github.com/mohamedkhaledcs/grid-tech-store",
-    liveUrl: "https://mohamedkhaledcs.github.io/grid-tech-store",
-    image: "/projects/grid-tech-store.webp",
+      "A responsive tech store built around CSS Grid: product cards, hover states, and a layout that holds together from phone to desktop.",
+    context: "Frontend · Practice",
+    year: "2025",
+    tech: ["HTML", "CSS", "CSS Grid", "Flexbox"],
+    liveUrl: "https://mohamedkhaledcs.github.io/grid-tech-store/",
+    sourceUrl: "https://github.com/mohamedkhaledcs/grid-tech-store",
+    image: "/projects/grid.webp",
     accent: "#94a3b8",
   },
-
   {
-    id: "learncs",
+    id: "abohelmy-cafe",
     number: "08",
-    title: "LearnCS",
+    title: "Abohelmy Cafe",
     description:
-      "A learning-focused Computer Science project designed to make technical study materials easier to explore.",
-    context: "Frontend · Education",
+      "A cafe site built with plain HTML, CSS and JavaScript: menu sections, a warm visual identity, and a small script layer for the interactions.",
+    context: "Frontend · Practice",
+    year: "2024",
     tech: ["HTML", "CSS", "JavaScript"],
-    // Add the real GitHub URL when you send it.
-    image: "/projects/learncs.webp",
-    accent: "#7dd3fc",
+    liveUrl: "https://mohamedkhaledcs.github.io/abohelmy-cafe/",
+    sourceUrl: "https://github.com/mohamedkhaledcs/abohelmy-cafe",
+    image: "/projects/cafe.webp",
+    accent: "#d4a373",
   },
-
 ];
-

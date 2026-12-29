@@ -69,12 +69,12 @@ export function About() {
             className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c0c0c]"
           >
             <Image
-              src="/images/portraits/about-profile.png"
+              src="/images/mohamed/about.webp"
               alt={`${site.name} portrait`}
               fill
               sizes="(max-width: 1024px) 90vw, 380px"
-              quality={82}
-              className="object-cover object-[50%_18%] scale-105"
+              quality={84}
+              className="object-cover object-[50%_28%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#070707]/75 via-transparent to-black/10" />
             <div
@@ -108,14 +108,14 @@ export function About() {
             className="mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-white/60"
           >
             <p>
-              I&apos;m {site.name}, a Computer Science student focused on
-              frontend development. I care about how interfaces feel, how systems
-              connect, and why a detail either lands or falls flat.
+              I&apos;m {site.name}, a Computer Science student in Obour who
+              builds for the web. I like interfaces that stay quiet, pages that
+              load fast, and code that someone else can read six months later.
             </p>
             <p>
-              I&apos;ve explored backend with .NET and C#, and that foundation
-              shapes how I build on the frontend: clearer structure, better
-              intuition, fewer assumptions.
+              I&apos;ve shipped client work with Next.js and Supabase, and spent
+              time on the backend with C# and .NET. That mix is why I think about
+              the whole flow, not only the screen.
             </p>
           </div>
 
