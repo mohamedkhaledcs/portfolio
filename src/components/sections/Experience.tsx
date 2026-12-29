@@ -52,7 +52,7 @@ export function Experience() {
               key={item.id}
               data-exp-card
               className={`group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-[border-color,background,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.035] ${
-                item.rounds ? "md:col-span-2" : ""
+                item.rounds?.some((round) => round.detail) ? "md:col-span-2" : ""
               }`}
             >
               <div className="mb-5 flex items-center justify-between gap-3">
@@ -88,7 +88,7 @@ export function Experience() {
                 </ul>
               )}
 
-              {item.rounds && (
+              {item.rounds?.some((round) => round.detail) && (
                 <ul className="mt-5 grid gap-2 sm:grid-cols-3">
                   {item.rounds.map((round) => (
                     <li
