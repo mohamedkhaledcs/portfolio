@@ -66,7 +66,9 @@ export function Navigation() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <ThemeSwitch className="hidden md:inline-flex" label="Dark mode" />
+            <span className="hidden md:inline-flex">
+              <ThemeSwitch label="Dark mode" />
+            </span>
 
             <a
               href={site.resume}
@@ -78,7 +80,9 @@ export function Navigation() {
               Resume
             </a>
 
-            <ThemeSwitch className="md:hidden" label="Dark mode" />
+            <span className="md:hidden">
+              <ThemeSwitch label="Dark mode" />
+            </span>
 
             <button
               type="button"
