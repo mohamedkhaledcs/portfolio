@@ -9,20 +9,21 @@ const KNOB = 24;
 const PAD = 3;
 
 /**
- * The crescent's bounding box is not its centre of mass: the bite sits top
- * right, so a box-centred moon reads as leaning left. Both icons are the same
- * size, and the moon gets a small optical nudge right and up plus a slightly
- * heavier stroke, so the two look equally weighted at 13px.
+ * Optical, not mathematical, centring. The crescent's bounding box is not its
+ * centre of mass: the bite sits top right, so a box-centred moon reads as
+ * leaning down-left. Both icons are 13px, the moon gets a 0.6px nudge right and
+ * up, and the strokes are matched (2.05 sun, 2.1 moon) so neither reads heavier.
+ * The dim icons sit at px-8.5 so they land exactly where the knob icon sits.
  */
 function SunGlyph({ className }: { className?: string }) {
-  return <Sun size={13} strokeWidth={2} className={className} />;
+  return <Sun size={13} strokeWidth={2.05} className={className} />;
 }
 
 function MoonGlyph({ className }: { className?: string }) {
   return (
     <Moon
       size={13}
-      strokeWidth={2.25}
+      strokeWidth={2.1}
       className={className}
       style={{ transform: "translate(0.6px, -0.6px)" }}
     />
@@ -145,7 +146,7 @@ export function ThemeSwitch({
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 flex items-center justify-between px-[7px] text-[var(--fg-35)]"
+        className="pointer-events-none absolute inset-0 flex items-center justify-between px-[8.5px] text-[var(--fg-35)]"
       >
         <SunGlyph className={cn("transition-colors", !isDark && "text-[var(--accent)]")} />
         <MoonGlyph className={cn("transition-colors", isDark && "text-[var(--accent)]")} />
