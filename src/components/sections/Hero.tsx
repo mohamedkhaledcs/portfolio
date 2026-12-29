@@ -17,6 +17,7 @@ export function Hero() {
   const tiltRef = useRef<HTMLDivElement>(null);
   const duotoneRef = useRef<HTMLDivElement>(null);
   const shockRef = useRef<HTMLDivElement>(null);
+  const exitRef = useRef({ x: 50, y: 42 });
 
   const reduced = usePrefersReducedMotion();
   const isTouch = useIsTouch();
@@ -224,6 +225,8 @@ export function Hero() {
     const px = (event.clientX - rect.left) / rect.width;
     const py = (event.clientY - rect.top) / rect.height;
 
+    exitRef.current = { x: px * 100, y: py * 100 };
+
     if (duo) {
       duo.style.setProperty("--mx", `${px * 100}%`);
       duo.style.setProperty("--my", `${py * 100}%`);
@@ -250,10 +253,10 @@ export function Hero() {
     }
   };
 
-  const resetPhoto = () => {
+  const resetPhoto = (exit?: { x: number; y: number }) => {
     setHovered(false);
     setLocked(false);
-    setSpot(SPOT_REST);
+
     const tilt = tiltRef.current;
     if (tilt) {
       gsap.to(tilt, {
@@ -264,15 +267,36 @@ export function Hero() {
         ease: "power3.out",
       });
     }
+
+    // The light leaves from the point where the pointer actually went out,
+    // so it never looks like it switched off in the middle of the photo.
     const duo = duotoneRef.current;
     if (duo) {
-      duo.style.setProperty("--mx", "50%");
-      duo.style.setProperty("--my", "42%");
+      const point = exit ?? exitRef.current;
+      duo.style.setProperty("--mx", `${point.x}%`);
+      duo.style.setProperty("--my", `${point.y}%`);
+      gsap.to(duo, {
+        "--spot-r": `${SPOT_REST}px`,
+        duration: 0.55,
+        ease: "power2.inOut",
+        overwrite: "auto",
+      });
     }
   };
 
-  const onPointerLeave = () => {
-    resetPhoto();
+  const onPointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    const node = photoRef.current;
+    if (!node) {
+      resetPhoto();
+      return;
+    }
+    const rect = node.getBoundingClientRect();
+    const exit = {
+      x: ((event.clientX - rect.left) / rect.width) * 100,
+      y: ((event.clientY - rect.top) / rect.height) * 100,
+    };
+    exitRef.current = exit;
+    resetPhoto(exit);
   };
 
   const onPhotoClick = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -515,6 +539,44 @@ export function Hero() {
               aria-hidden
             >
               Click the photo
+            </div>
+
+            <div
+              className={`absolute inset-x-3 bottom-3 z-30 rounded-2xl border border-white/15 bg-[#0b0b0b]/80 p-4 backdrop-blur-md transition-all duration-500 ${
+                locked
+                  ? "translate-y-0 opacity-100"
+                  : "pointer-events-none translate-y-3 opacity-0"
+              }`}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <p className="text-[10px] tracking-[0.22em] text-[#7dd3fc] uppercase">
+                Open to work
+              </p>
+              <p className="mt-2 font-[family-name:var(--font-display)] text-[15px] leading-snug font-medium text-white">
+                Frontend developer, looking for the next team or project.
+              </p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-white/60">
+                A company, a freelance job, or a business that needs something
+                built. If you have an idea, I would like to hear it.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${site.email}`}
+                  onClick={(event) => event.stopPropagation()}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] tracking-[0.12em] text-white uppercase transition-colors hover:bg-white/20"
+                >
+                  Email me
+                </a>
+                <a
+                  href={site.socials.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(event) => event.stopPropagation()}
+                  className="text-[11px] tracking-[0.12em] text-white/55 uppercase transition-colors hover:text-white/85"
+                >
+                  LinkedIn
+                </a>
+              </div>
             </div>
           </div>
 
