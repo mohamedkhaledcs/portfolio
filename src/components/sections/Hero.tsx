@@ -422,7 +422,7 @@ export function Hero() {
           <div
             data-hero-float
             data-depth="0.7"
-            className="absolute top-[10%] left-[-4%] z-20 hidden rounded-xl border border-white/12 bg-[#0c0c0c]/85 px-3 py-2 font-mono text-[10px] text-white/55 backdrop-blur-md md:block"
+            className={`absolute top-[10%] left-[-4%] z-20 hidden rounded-xl border border-white/12 bg-[#0c0c0c]/85 px-3 py-2 font-mono text-[10px] text-white/55 backdrop-blur-md transition-opacity duration-500 md:block ${locked ? "opacity-0" : "opacity-100"}`}
           >
             {`const developer = {`}
             <br />
@@ -434,7 +434,7 @@ export function Hero() {
           <div
             data-hero-float
             data-depth="1.1"
-            className="absolute top-[6%] right-[2%] z-20 rotate-3 rounded-lg border border-white/12 bg-white/[0.045] px-3 py-2 text-[10px] tracking-[0.14em] text-white/55 uppercase backdrop-blur-sm"
+            className={`absolute top-[6%] right-[2%] z-20 rotate-3 rounded-lg border border-white/12 bg-white/[0.045] px-3 py-2 text-[10px] tracking-[0.14em] text-white/55 uppercase backdrop-blur-sm transition-opacity duration-500 ${locked ? "opacity-0" : "opacity-100"}`}
           >
             React · Next.js · Craft
           </div>
