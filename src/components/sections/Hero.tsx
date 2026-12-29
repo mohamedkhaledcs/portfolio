@@ -370,7 +370,7 @@ export function Hero() {
 
           <p
             data-hero-role
-            className="mt-5 font-[family-name:var(--font-display)] text-[clamp(1.05rem,2.6vw,2.15rem)] font-medium tracking-[-0.02em] text-[#d8d8d8]"
+            className="mt-5 font-[family-name:var(--font-display)] text-[clamp(1.05rem,2.6vw,2.15rem)] font-medium tracking-[-0.02em] text-[var(--fg-85)]"
           >
             FRONTEND{" "}
             <span className="inline max-[360px]:block">DEVELOPER</span>

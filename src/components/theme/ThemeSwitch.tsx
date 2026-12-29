@@ -134,7 +134,7 @@ export function ThemeSwitch({
         aria-hidden
         className={cn(
           "pointer-events-none absolute top-1/2 z-10 flex items-center justify-center rounded-full",
-          "bg-[var(--surface)] text-[var(--accent)]",
+          "bg-[var(--knob)] text-[var(--accent)]",
           "shadow-[0_2px_8px_var(--shadow-mid)]",
           drag === null && "transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
         )}
