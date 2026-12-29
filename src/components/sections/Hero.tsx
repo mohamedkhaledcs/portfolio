@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useIsTouch, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
-const SPOT_REST = 190;
+const SPOT_REST = 0;
 const SPOT_OPEN = 1400;
 
 export function Hero() {
@@ -453,7 +453,7 @@ export function Hero() {
                 style={{
                   "--mx": "50%",
                   "--my": "42%",
-                  "--spot-r": `${SPOT_REST}px`,
+                  "--spot-r": "0px",
                   WebkitMaskImage:
                     "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.72) 46%, transparent 74%)",
                   maskImage:
@@ -509,7 +509,7 @@ export function Hero() {
             />
 
             <div
-              className={`pointer-events-none absolute right-4 bottom-4 z-30 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase backdrop-blur-sm transition-all duration-500 ${
+              className={`pointer-events-none absolute bottom-4 left-4 z-30 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase backdrop-blur-sm transition-all duration-500 ${
                 active ? "opacity-0" : "opacity-100"
               } ${isTouch ? "text-white/55" : "hidden md:block text-white/70"}`}
               aria-hidden
