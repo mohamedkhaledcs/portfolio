@@ -39,7 +39,7 @@ export function AmbientBackground() {
   return (
     <div
       ref={rootRef}
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       aria-hidden
     >
       <div className="absolute inset-0 bg-[#070707]" />
