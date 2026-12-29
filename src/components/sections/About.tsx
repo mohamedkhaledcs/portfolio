@@ -66,7 +66,7 @@ export function About() {
           <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(56,120,180,0.16),transparent_70%)] blur-2xl" />
           <div
             data-about-img
-            className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c0c0c]"
+            className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c0c0c]"
           >
             <Image
               src="/images/mohamed/about.webp"

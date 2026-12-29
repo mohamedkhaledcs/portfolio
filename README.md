@@ -2,7 +2,7 @@
 
 A calm, cinematic portfolio for Mohamed Khaled, a frontend developer and Computer Science student in Obour, Egypt.
 
-Live: https://mohamed-khaled-portfolio.vercel.app
+Live: https://mohamedkhaledcs.vercel.app
 
 ## Stack
 
@@ -38,7 +38,7 @@ Project previews live in `public/projects` as WebP, at 1280 by 800. Photos live 
 
 ## Sections
 
-Hero, About, Journey, Work, Stack, Experience, Contact, plus a printable `/resume` page.
+Hero, About, Journey, Work, Stack, Experience, Contact, a printable `/resume` page, and a case study page for every project at `/work/[id]`.
 
 ## Notes
 

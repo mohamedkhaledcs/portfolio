@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { IconGithub } from "@/components/ui/SocialIcons";
 import { gsap, useGSAP, ScrollTrigger } from "@/animations/gsap";
@@ -169,7 +170,7 @@ function ProjectCard({
   };
 
   const onEnter = () => {
-    setCursor("view", "VIEW");
+    setCursor("open", "OPEN");
     if (reduced || !cardRef.current) return;
     const arrow = cardRef.current.querySelector("[data-project-arrow]");
     gsap.to(cardRef.current, {
@@ -209,19 +210,22 @@ function ProjectCard({
     }
   };
 
-  const href = project.liveUrl || project.sourceUrl;
-  const linkLabel = project.liveUrl ? "Live Project" : "View Project";
-
   return (
     <article
       ref={cardRef}
-      className="project-card relative flex w-[min(78vw,420px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] [transform-style:preserve-3d] md:w-[min(52vw,460px)]"
-      data-cursor="view"
-      data-cursor-label="VIEW"
+      className="project-card group/card relative flex w-[min(78vw,420px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] [transform-style:preserve-3d] md:w-[min(52vw,460px)]"
       onMouseEnter={onEnter}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
     >
+      <Link
+        href={`/work/${project.id}`}
+        className="absolute inset-0 z-20"
+        aria-label={`Open the ${project.title} case study`}
+        data-cursor="open"
+        data-cursor-label="OPEN"
+      />
+
       <div
         data-glow
         className="pointer-events-none absolute top-0 left-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-3xl"
@@ -267,18 +271,27 @@ function ProjectCard({
           ))}
         </ul>
 
-        <div data-project-content className="mt-auto flex items-center gap-3 pt-6">
-          {href ? (
+        <div
+          data-project-content
+          className="relative z-30 mt-auto flex items-center gap-3 pt-6"
+        >
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/18 px-4 py-2 text-[11px] tracking-[0.16em] text-[#f2f2f2] uppercase transition-colors group-hover/card:border-white/40">
+            Case study <ArrowUpRight size={14} />
+          </span>
+          {project.liveUrl && (
             <a
-              href={href}
+              href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 px-4 py-2 text-[11px] tracking-[0.16em] text-[#f2f2f2] uppercase transition-colors hover:border-white/40"
-              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 rounded-full border border-white/12 px-3 py-2 text-[10px] tracking-[0.14em] text-white/60 uppercase transition-colors hover:border-white/35 hover:text-white"
+              aria-label={`${project.title} live site`}
+              data-cursor="link"
+              onMouseEnter={() => setCursor("link")}
+              onMouseLeave={() => setCursor("open", "OPEN")}
             >
-              {linkLabel} <ArrowUpRight size={14} />
+              Live <ArrowUpRight size={12} />
             </a>
-          ) : null}
+          )}
           {project.sourceUrl && (
             <a
               href={project.sourceUrl}
@@ -286,7 +299,9 @@ function ProjectCard({
               rel="noopener noreferrer"
               className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/14 text-white/65 transition-colors hover:text-white"
               aria-label={`${project.title} source code`}
-              onClick={(e) => e.stopPropagation()}
+              data-cursor="link"
+              onMouseEnter={() => setCursor("link")}
+              onMouseLeave={() => setCursor("open", "OPEN")}
             >
               <IconGithub size={15} />
             </a>
@@ -361,11 +376,7 @@ export function Projects() {
             </h2>
           </div>
           <p className="max-w-xs text-sm text-white/50 md:text-right">
-            Scroll to move through projects.
-            <span className="hidden md:inline">
-              {" "}
-              Pin holds until the gallery ends.
-            </span>
+            Scroll to move through projects. Open any one for the full story.
           </p>
         </div>
 
