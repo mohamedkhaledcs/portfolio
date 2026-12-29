@@ -3,6 +3,12 @@ export type ExperienceRound = {
   detail?: string;
 };
 
+export type ExperiencePart = {
+  label: string;
+  detail: string;
+  mine?: boolean;
+};
+
 export type ExperienceItem = {
   id: string;
   kind: string;
@@ -12,6 +18,7 @@ export type ExperienceItem = {
   description: string;
   points: string[];
   rounds?: ExperienceRound[];
+  parts?: ExperiencePart[];
   topics: string[];
 };
 
@@ -67,13 +74,22 @@ export const experience: ExperienceItem[] = [
     organization: "Obour Institutes",
     role: "ShareBite · team of nine",
     description:
-      "A food-surplus platform that connects donors with charities: a React and Next.js web app, an ASP.NET Web API, a Flutter mobile app and SQL Server.",
+      "A food-surplus platform that connects donors with charities. Four parts built in parallel by the team, and the web app is mine: I work it alone until the rest of the team starts on that side.",
     points: [
       "System analysis, ERD and the project book",
-      "Web app in React and Next.js",
       "One of nine on the team",
     ],
-    topics: ["Next.js", "ASP.NET", "SQL Server"],
+    parts: [
+      {
+        label: "Web",
+        detail: "React · Next.js",
+        mine: true,
+      },
+      { label: "Backend", detail: "ASP.NET Web API" },
+      { label: "Mobile", detail: "Flutter" },
+      { label: "Data", detail: "Power BI" },
+    ],
+    topics: ["Next.js", "ASP.NET", "Flutter", "Power BI"],
   },
   {
     id: "al-meezan",
@@ -85,5 +101,21 @@ export const experience: ExperienceItem[] = [
       "A paid client build in Next.js: a legal platform taken from the client's own prototype and requirements to a working front end.",
     points: ["Next.js front end", "Built from the client's prototype"],
     topics: ["Next.js", "Client work"],
+  },
+  {
+    id: "restaurant",
+    kind: "Build",
+    period: "2025",
+    organization: "Restaurant platform · with Hussein Hashiem",
+    role: "Ordering, booking and payments",
+    description:
+      "A restaurant app built with Hussein Hashiem: customers see what is free before they leave the house, book the table, order from the menu and pay however they want.",
+    points: [
+      "Book a table and see online whether tables are free",
+      "Order from the place, or book a table and go",
+      "Pay online or on site",
+      "Pay by wallet or by bank account",
+    ],
+    topics: ["Booking", "Ordering", "Payments"],
   },
 ];

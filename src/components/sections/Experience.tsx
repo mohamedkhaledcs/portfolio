@@ -160,8 +160,11 @@ export function Experience() {
 
           <div className="grid gap-4 md:grid-cols-2 md:gap-5">
             {experience.map((item, index) => (
-              <article
+              <div
                 key={item.id}
+                className={`relative ${item.parts ? "md:col-span-2" : ""}`}
+              >
+              <article
                 data-exp-card
                 onPointerMove={track}
                 onPointerEnter={(event) => lift(event.currentTarget, true)}
@@ -174,7 +177,7 @@ export function Experience() {
                 }
                 className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--line-10)] bg-[var(--fill-4)] p-6 will-change-transform transition-[border-color,background,box-shadow] duration-700 hover:border-[var(--accent)]/35 hover:bg-[var(--fill-5)] hover:shadow-[0_24px_60px_var(--shadow-mid)] data-[live=true]:border-[var(--accent)]/22 data-[live=true]:bg-[var(--fill-5)] data-[live=true]:shadow-[0_24px_60px_var(--shadow-mid)] ${
                   item.rounds?.some((round) => round.detail) ? "md:col-span-2" : ""
-                }`}
+                } h-full`}
               >
                 <span
                   aria-hidden
@@ -236,6 +239,45 @@ export function Experience() {
                     </ul>
                   )}
 
+                  {item.parts && (
+                    <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                      {item.parts.map((part, i) => (
+                        <li
+                          key={part.label}
+                          style={{ transitionDelay: `${i * 50}ms` }}
+                          className={`relative overflow-hidden rounded-xl border px-3 py-3 transition-[border-color,background,transform] duration-500 group-hover:-translate-y-0.5 ${
+                            part.mine
+                              ? "border-[var(--accent)]/40 bg-[var(--accent)]/8"
+                              : "border-[var(--line-10)] bg-[var(--fill-4)] group-hover:border-[var(--accent)]/25"
+                          }`}
+                        >
+                          <span className="flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase">
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                part.mine ? "bg-[var(--accent)]" : "bg-[var(--fg-25)]"
+                              }`}
+                            />
+                            <span
+                              className={
+                                part.mine ? "text-[var(--accent-soft)]" : "text-[var(--fg-45)]"
+                              }
+                            >
+                              {part.label}
+                            </span>
+                          </span>
+                          <span className="mt-1.5 block text-[13px] leading-snug text-[var(--fg-85)]">
+                            {part.detail}
+                          </span>
+                          {part.mine && (
+                            <span className="mt-2 inline-block rounded-full border border-[var(--accent)]/35 px-2 py-0.5 text-[9px] tracking-[0.16em] text-[var(--accent-soft)] uppercase">
+                              Mine
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
                   {item.rounds?.some((round) => round.detail) && (
                     <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                       {item.rounds.map((round, i) => (
@@ -270,6 +312,17 @@ export function Experience() {
                   ))}
                 </ul>
               </article>
+
+                {item.parts && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute bottom-0 left-1/2 hidden -translate-x-1/2 translate-y-1/2 md:flex md:h-11 md:w-11 md:items-center md:justify-center"
+                  >
+                    <span className="absolute h-11 w-11 rounded-full border border-[var(--accent)]/35 bg-[var(--bg)] shadow-[0_0_30px_var(--accent-25)]" />
+                    <span className="absolute h-1.5 w-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent-75)]" />
+                  </span>
+                )}
+              </div>
             ))}
           </div>
         </div>
