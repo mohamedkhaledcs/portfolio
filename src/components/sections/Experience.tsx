@@ -316,9 +316,9 @@ export function Experience() {
                 {item.parts && (
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute bottom-0 left-1/2 hidden -translate-x-1/2 translate-y-1/2 md:flex md:h-11 md:w-11 md:items-center md:justify-center"
+                    className="pointer-events-none absolute bottom-0 left-1/2 flex h-9 w-9 -translate-x-1/2 translate-y-1/2 items-center justify-center md:h-10 md:w-10"
                   >
-                    <span className="absolute h-11 w-11 rounded-full border border-[var(--accent)]/35 bg-[var(--bg)] shadow-[0_0_30px_var(--accent-25)]" />
+                    <span className="absolute inset-0 rounded-full border border-[var(--accent)]/35 bg-[var(--bg)] shadow-[0_0_30px_var(--accent-25)]" />
                     <span className="absolute h-1.5 w-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent-75)]" />
                   </span>
                 )}

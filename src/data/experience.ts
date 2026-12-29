@@ -74,7 +74,7 @@ export const experience: ExperienceItem[] = [
     organization: "Obour Institutes",
     role: "ShareBite · team of nine",
     description:
-      "A food-surplus platform that connects donors with charities. Four parts built in parallel by the team, and the web app is mine: I work it alone until the rest of the team starts on that side.",
+      "A food-surplus platform that connects donors with charities. Four parts built in parallel by the team, and the web app is mine: I build that side alone.",
     points: [
       "System analysis, ERD and the project book",
       "One of nine on the team",
