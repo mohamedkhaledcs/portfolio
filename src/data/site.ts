@@ -18,10 +18,10 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Journey", href: "#journey" },
   { label: "Work", href: "#work" },
-  { label: "Stack", href: "#stack" },
+  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
+  { label: "Stack", href: "#stack" },
+  { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ] as const;

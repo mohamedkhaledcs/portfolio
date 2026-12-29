@@ -48,11 +48,11 @@ export function PortfolioExperience() {
           }`}
         >
           <Hero />
-          <About />
-          <Journey />
           <Projects />
-          <Stack />
+          <About />
           <Experience />
+          <Stack />
+          <Journey />
           <Contact />
           <Footer />
         </main>

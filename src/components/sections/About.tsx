@@ -95,7 +95,7 @@ export function About() {
             data-about-reveal
             className="mb-4 text-[11px] tracking-[0.28em] text-white/55 uppercase"
           >
-            02 | About
+            03 | About
           </p>
           <h2
             data-about-reveal

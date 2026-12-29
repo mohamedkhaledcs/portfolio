@@ -275,9 +275,14 @@ function ProjectCard({
           data-project-content
           className="relative z-30 mt-auto flex items-center gap-3 pt-6"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/18 px-4 py-2 text-[11px] tracking-[0.16em] text-[#f2f2f2] uppercase transition-colors group-hover/card:border-white/40">
+          <Link
+            href={`/work/${project.id}`}
+            data-cursor="open"
+            data-cursor-label="OPEN"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/18 px-4 py-2 text-[11px] tracking-[0.16em] text-[#f2f2f2] uppercase transition-colors hover:border-white/45 hover:bg-white/5 group-hover/card:border-white/40"
+          >
             Case study <ArrowUpRight size={14} />
-          </span>
+          </Link>
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -369,7 +374,7 @@ export function Projects() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
           <div>
             <p className="mb-3 text-[11px] tracking-[0.28em] text-white/55 uppercase">
-              04 | Work
+              02 | Work
             </p>
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.6rem)] font-semibold tracking-[-0.03em] text-[#f2f2f2]">
               Selected Work

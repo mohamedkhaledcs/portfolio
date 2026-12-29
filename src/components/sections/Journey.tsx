@@ -58,7 +58,7 @@ export function Journey() {
         <div className="relative">
           <div data-journey-heading>
             <p className="mb-4 text-[11px] tracking-[0.28em] text-white/55 uppercase">
-              03 | Journey
+              06 | Journey
             </p>
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f2f2f2]">
               A continuous learning story.

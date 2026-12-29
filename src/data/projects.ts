@@ -73,7 +73,7 @@ const ordered: ProjectInput[] = [
     id: "bench-store",
     title: "BENCH Store",
     description:
-      "A desk setup storefront with 695 real products and 52 categories: search, filters, compare, wishlist, cart, checkout, order tracking, an admin panel, dark mode, and full Arabic and English switching.",
+      "A desk setup storefront with 695 real products: search, filters, compare, wishlist, cart, checkout, order tracking, an admin panel, dark mode, and full Arabic and English switching.",
     summary:
       "A desk setup store built to be used, not just looked at: 695 real products, search that forgives typos, filters that stay in the URL, compare, wishlist, checkout, and a full Arabic and English interface.",
     role: "Design and build",
@@ -86,7 +86,7 @@ const ordered: ProjectInput[] = [
     image: "/projects/bench.webp",
     accent: "#f4f1ea",
     highlights: [
-      "695 products across 52 categories, with real names, photos and EGP prices",
+      "695 real products with real photos and EGP prices, from Egyptian shops",
       "Search that tolerates typos and suggests the closest match",
       "Filters, sorting and pagination kept in the URL, so a view can be shared or reloaded",
       "Wishlist and compare up to three products side by side",
