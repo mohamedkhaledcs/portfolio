@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/animations/gsap";
@@ -11,6 +11,7 @@ import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = usePrefersReducedMotion();
+  const [photoOpen, setPhotoOpen] = useState(false);
 
   useGSAP(
     () => {
@@ -267,7 +268,22 @@ export function Hero() {
 
           <div
             data-hero-photo
-            className="relative h-full w-full overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] will-change-transform"
+            role="button"
+            tabIndex={0}
+            aria-pressed={photoOpen}
+            aria-label={
+              photoOpen
+                ? "Close the photo details"
+                : "Open the photo details"
+            }
+            onClick={() => setPhotoOpen((value) => !value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setPhotoOpen((value) => !value);
+              }
+            }}
+            className="group/photo relative h-full w-full cursor-pointer overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] transition-[border-color,box-shadow] duration-500 will-change-transform hover:border-white/25 focus-visible:border-white/40"
           >
             <div data-hero-kenburns className="absolute inset-0 will-change-transform">
               <Image
@@ -277,7 +293,7 @@ export function Hero() {
                 priority
                 sizes="(max-width: 768px) 85vw, 460px"
                 quality={86}
-                className="object-cover object-[50%_18%]"
+                className="object-cover object-[50%_18%] transition-transform duration-[1200ms] ease-out group-hover/photo:scale-[1.045]"
               />
             </div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070707]/70 via-transparent to-black/10" />
@@ -295,6 +311,42 @@ export function Hero() {
                   className="h-full flex-1 bg-[#080808]"
                 />
               ))}
+            </div>
+
+            <div
+              className={`pointer-events-none absolute inset-0 z-20 bg-[#050505] transition-opacity duration-500 ${
+                photoOpen ? "opacity-55" : "opacity-0"
+              }`}
+              aria-hidden
+            />
+
+            <div
+              className={`pointer-events-none absolute inset-x-0 bottom-0 z-30 p-4 transition-all duration-500 ease-out md:p-5 ${
+                photoOpen
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-5 opacity-0"
+              }`}
+            >
+              <div className="rounded-xl border border-white/15 bg-[#0a0a0a]/88 p-4 backdrop-blur-md">
+                <p className="text-[10px] tracking-[0.22em] text-[#7dd3fc]/85 uppercase">
+                  Frontend Developer
+                </p>
+                <p className="mt-1.5 font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-[#f4f4f4]">
+                  Open to frontend roles
+                </p>
+                <p className="mt-1 text-[12px] text-white/55">
+                  React, Next.js, TypeScript · Obour, Egypt
+                </p>
+              </div>
+            </div>
+
+            <div
+              className={`pointer-events-none absolute top-4 right-4 z-30 hidden rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] text-white/70 uppercase backdrop-blur-sm transition-opacity duration-300 md:block ${
+                photoOpen ? "opacity-0" : "opacity-100"
+              }`}
+              aria-hidden
+            >
+              Click for details
             </div>
 
             <div
