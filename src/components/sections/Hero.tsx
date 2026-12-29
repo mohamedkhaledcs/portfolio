@@ -341,7 +341,7 @@ export function Hero() {
             </div>
 
             <div
-              className={`pointer-events-none absolute top-4 right-4 z-30 hidden rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] text-white/70 uppercase backdrop-blur-sm transition-opacity duration-300 md:block ${
+              className={`pointer-events-none absolute bottom-4 left-4 z-30 hidden rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] text-white/70 uppercase backdrop-blur-sm transition-opacity duration-300 md:block ${
                 photoOpen ? "opacity-0" : "opacity-100"
               }`}
               aria-hidden
