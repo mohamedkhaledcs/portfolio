@@ -66,9 +66,6 @@ function ProjectMedia({
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d]/85 via-transparent to-black/10" />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0d0d0d] to-transparent" />
       </div>
-      <p className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-[10px] tracking-[0.2em] text-white/75 uppercase backdrop-blur-sm">
-        {project.context.split("\u00b7")[0]?.trim() || "Project"}
-      </p>
       <span
         data-project-arrow
         className="absolute right-4 bottom-4 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white/0 opacity-0 backdrop-blur-sm"

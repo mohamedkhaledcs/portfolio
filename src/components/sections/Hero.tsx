@@ -180,7 +180,7 @@ export function Hero() {
 
         <div
           data-hero-visual
-          className="relative mx-auto aspect-[4/5] w-full max-w-[460px] md:max-w-none"
+          className="relative mx-auto aspect-[3/4] w-full max-w-[340px] md:aspect-[4/5] md:max-w-none"
         >
           <div
             data-hero-glow
