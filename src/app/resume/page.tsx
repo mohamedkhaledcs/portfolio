@@ -35,7 +35,7 @@ export default function ResumePage() {
                 <p className="font-medium">
                   {item.role} | {item.organization}
                 </p>
-                <span className="text-sm text-white/40">{item.year}</span>
+                <span className="text-sm text-white/40">{item.period}</span>
               </div>
               <p className="mt-2 text-sm text-white/55">{item.description}</p>
             </li>
