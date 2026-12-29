@@ -49,8 +49,8 @@ export function Experience() {
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
-          start: "top 65%",
-          end: "bottom 75%",
+          start: () => "top 78%",
+          end: () => "bottom 62%",
           scrub: 0.35,
           invalidateOnRefresh: true,
         },
@@ -67,11 +67,19 @@ export function Experience() {
       // Each card takes its light when the thread reaches it, and loses it
       // again on the way back up.
       const items = gsap.utils.toArray<HTMLElement>("[data-exp-card]");
+      // Positions are measured before the photos land, so measure again once
+      // the page has settled.
+      const refresh = () => ScrollTrigger.refresh();
+      window.addEventListener("load", refresh);
+      document.fonts?.ready.then(refresh);
+      window.setTimeout(refresh, 1200);
+
       items.forEach((card) => {
         ScrollTrigger.create({
           trigger: card,
-          start: "top 82%",
-          end: "bottom 38%",
+          start: () => "top 88%",
+          end: () => "bottom 30%",
+          invalidateOnRefresh: true,
           onToggle: (self) => {
             card.dataset.live = self.isActive ? "true" : "false";
           },
