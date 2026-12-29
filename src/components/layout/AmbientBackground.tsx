@@ -87,7 +87,7 @@ export function AmbientBackground() {
       <div
         data-layer
         data-depth="1.05"
-        className="group absolute bottom-[20%] left-[5%] hidden w-[220px] -rotate-6 overflow-hidden rounded-xl border border-white/12 bg-[#0d0d0d]/90 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-md md:block"
+        className="group pointer-events-none absolute bottom-[8%] left-[2%] hidden w-[210px] -rotate-6 opacity-80 overflow-hidden rounded-xl border border-white/12 bg-[#0d0d0d]/90 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-md 2xl:block"
       >
         <div className="flex items-center justify-between border-b border-white/10 px-3.5 py-2.5">
           <span className="text-[10px] tracking-[0.2em] text-white/55 uppercase">
