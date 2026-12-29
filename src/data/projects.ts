@@ -31,7 +31,7 @@ const ordered: ProjectInput[] = [
     id: "pharmacare",
     title: "Dr. Abdalkarim PharmaCare",
     description:
-      "A complete pharmacy system for a pharmacy in Egypt: online ordering, WhatsApp orders, a cashier screen, an admin dashboard, role based access, and an offline mode that keeps selling when the connection drops.",
+      "A complete system for a pharmacy in Egypt: online ordering, WhatsApp orders, a cashier screen, an admin dashboard, role based access, and an offline mode that keeps selling when the connection drops.",
     summary:
       "A pharmacy system built for a pharmacy: storefront, WhatsApp orders, a cashier screen, an admin dashboard, and an offline mode that keeps selling when the connection drops.",
     role: "Solo build: product, interface, data model",
@@ -48,7 +48,7 @@ const ordered: ProjectInput[] = [
       "Role based access for owner, cashier and customer",
       "Offline sales queued in IndexedDB and synced when the connection returns",
       "Admin dashboard for products, stock, orders and prescription rules",
-      "A catalog of thousands of products with search, filters and categories",
+      "A 25,448 product catalog with search, filters and categories",
     ],
     sections: [
       {
