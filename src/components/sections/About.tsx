@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/animations/gsap";
+import { journey } from "@/data/journey";
 import { csFoundations } from "@/data/skills";
 import { site } from "@/data/site";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
@@ -137,6 +138,32 @@ export function About() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div data-about-reveal className="mt-6 rounded-2xl border border-white/12 bg-white/[0.02] p-5 md:p-6">
+            <p className="mb-5 text-[11px] tracking-[0.22em] text-white/55 uppercase">
+              The path so far
+            </p>
+            <ol className="space-y-4">
+              {journey.map((item) => (
+                <li
+                  key={item.id}
+                  className="grid gap-1 sm:grid-cols-[92px_1fr] sm:gap-4"
+                >
+                  <span className="text-[10px] tracking-[0.16em] text-[#7dd3fc]/75 uppercase">
+                    {item.period}
+                  </span>
+                  <span>
+                    <span className="text-sm font-medium text-[#ececec]">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 block text-[13px] leading-relaxed text-white/50">
+                      {item.summary}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

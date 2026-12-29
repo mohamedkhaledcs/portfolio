@@ -61,7 +61,7 @@ export function Contact() {
             data-contact-reveal
             className="mb-4 text-[11px] tracking-[0.28em] text-white/55 uppercase"
           >
-            07 | Contact
+            06 | Contact
           </p>
           <h2
             data-contact-reveal
