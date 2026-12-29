@@ -18,9 +18,9 @@ function ProjectMedia({
 }) {
   return (
     <div
-      className="relative aspect-[16/10] overflow-hidden border-b border-white/10"
+      className="relative aspect-[16/10] overflow-hidden border-b border-[var(--line-10)]"
       style={{
-        background: `linear-gradient(145deg, ${project.accent}28, #111 52%, #0a0a0a)`,
+        background: `linear-gradient(145deg, ${project.accent}28, var(--surface-2) 52%, var(--bg-2))`,
       }}
     >
       <div
@@ -48,7 +48,7 @@ function ProjectMedia({
               className="absolute inset-0 opacity-[0.18]"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+                  "linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px)",
                 backgroundSize: "28px 28px",
                 maskImage:
                   "radial-gradient(ellipse at center, black 30%, transparent 80%)",
@@ -57,19 +57,19 @@ function ProjectMedia({
             <div className="absolute inset-0 flex items-center justify-center">
               <span
                 data-project-number
-                className="font-[family-name:var(--font-display)] text-6xl font-semibold text-white/[0.12] md:text-7xl"
+                className="font-[family-name:var(--font-display)] text-6xl font-semibold text-[var(--fg-12)] md:text-7xl"
               >
                 {project.number}
               </span>
             </div>
           </>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d]/85 via-transparent to-black/10" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0d0d0d] to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)]/85 via-transparent to-black/10" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--surface)] to-transparent" />
       </div>
       <span
         data-project-arrow
-        className="absolute right-4 bottom-4 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white/0 opacity-0 backdrop-blur-sm"
+        className="absolute right-4 bottom-4 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-[var(--line-20)] bg-black/35 text-[var(--fg-0)] opacity-0 backdrop-blur-sm"
         aria-hidden
       >
         <ArrowUpRight size={14} />
@@ -175,7 +175,7 @@ function ProjectCard({
     const arrow = cardRef.current.querySelector("[data-project-arrow]");
     gsap.to(cardRef.current, {
       y: -8,
-      borderColor: "rgba(255,255,255,0.22)",
+      borderColor: "var(--hair-strong)",
       duration: 0.35,
       ease: "power2.out",
     });
@@ -183,7 +183,7 @@ function ProjectCard({
       gsap.to(arrow, {
         opacity: 1,
         y: 0,
-        color: "rgba(242,242,242,0.8)",
+        color: "var(--fg-80)",
         duration: 0.35,
       });
     }
@@ -198,7 +198,7 @@ function ProjectCard({
       rotateY: 0,
       rotateX: 0,
       y: -6,
-      borderColor: "rgba(255,255,255,0.14)",
+      borderColor: "var(--hair-strong)",
       duration: 0.6,
       ease: "power3.out",
     });
@@ -213,7 +213,7 @@ function ProjectCard({
   return (
     <article
       ref={cardRef}
-      className="project-card group/card relative flex w-[min(78vw,420px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] [transform-style:preserve-3d] md:w-[min(52vw,460px)]"
+      className="project-card group/card relative flex w-[min(78vw,420px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-[var(--line-10)] bg-[var(--surface)] shadow-[inset_0_1px_0_var(--hair-soft),0_30px_80px_-44px_var(--shadow-strong)] [transform-style:preserve-3d] md:w-[min(52vw,460px)]"
       onMouseEnter={onEnter}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -239,23 +239,23 @@ function ProjectCard({
           data-project-content
           className="mb-3 flex items-center justify-between gap-3"
         >
-          <span className="text-[11px] tracking-[0.2em] text-white/70 uppercase">
+          <span className="text-[11px] tracking-[0.2em] text-[var(--fg-70)] uppercase">
             {project.number} / {String(projects.length).padStart(2, "0")}
           </span>
-          <span className="text-[11px] text-white/65">
+          <span className="text-[11px] text-[var(--fg-65)]">
             {project.context} · {project.year}
           </span>
         </div>
 
         <h3
           data-project-content
-          className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[#f2f2f2] md:text-[1.7rem]"
+          className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--fg)] md:text-[1.7rem]"
         >
           {project.title}
         </h3>
         <p
           data-project-content
-          className="mt-3 text-[14px] leading-relaxed text-white/70"
+          className="mt-3 text-[14px] leading-relaxed text-[var(--fg-70)]"
         >
           {project.description}
         </p>
@@ -264,7 +264,7 @@ function ProjectCard({
           {project.tech.map((t) => (
             <li
               key={t}
-              className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] tracking-[0.12em] text-white/75 uppercase"
+              className="rounded-full border border-[var(--line-15)] px-2.5 py-1 text-[10px] tracking-[0.12em] text-[var(--fg-75)] uppercase"
             >
               {t}
             </li>
@@ -279,7 +279,7 @@ function ProjectCard({
             href={`/work/${project.id}`}
             data-cursor="open"
             data-cursor-label="OPEN"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/18 px-4 py-2 text-[11px] tracking-[0.16em] text-[#f2f2f2] uppercase transition-colors hover:border-white/45 hover:bg-white/5 group-hover/card:border-white/40"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-18)] px-4 py-2 text-[11px] tracking-[0.16em] text-[var(--fg)] uppercase transition-colors hover:border-[var(--line-45)] hover:bg-[var(--fill-5)] group-hover/card:border-[var(--line-40)]"
           >
             Case study <ArrowUpRight size={14} />
           </Link>
@@ -288,7 +288,7 @@ function ProjectCard({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-full border border-white/12 px-3 py-2 text-[10px] tracking-[0.14em] text-white/60 uppercase transition-colors hover:border-white/35 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--line-12)] px-3 py-2 text-[10px] tracking-[0.14em] text-[var(--fg-60)] uppercase transition-colors hover:border-[var(--line-35)] hover:text-[var(--fg)]"
               aria-label={`${project.title} live site`}
               data-cursor="link"
               onMouseEnter={() => setCursor("link")}
@@ -302,7 +302,7 @@ function ProjectCard({
               href={project.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/14 text-white/65 transition-colors hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line-14)] text-[var(--fg-65)] transition-colors hover:text-[var(--fg)]"
               aria-label={`${project.title} source code`}
               data-cursor="link"
               onMouseEnter={() => setCursor("link")}
@@ -368,19 +368,19 @@ export function Projects() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative z-10 overflow-hidden bg-[#070707] py-24 md:h-screen md:py-0"
+      className="relative z-10 overflow-hidden bg-[var(--bg)] py-24 md:h-screen md:py-0"
     >
       <div className="mx-auto flex h-full max-w-[1400px] flex-col justify-center px-5 md:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
           <div>
-            <p className="mb-3 text-[11px] tracking-[0.28em] text-white/55 uppercase">
+            <p className="mb-3 text-[11px] tracking-[0.28em] text-[var(--fg-55)] uppercase">
               02 | Work
             </p>
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.6rem)] font-semibold tracking-[-0.03em] text-[#f2f2f2]">
+            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.6rem)] font-semibold tracking-[-0.03em] text-[var(--fg)]">
               Selected Work
             </h2>
           </div>
-          <p className="max-w-xs text-sm text-white/50 md:text-right">
+          <p className="max-w-xs text-sm text-[var(--fg-50)] md:text-right">
             Scroll to move through projects. Open any one for the full story.
           </p>
         </div>

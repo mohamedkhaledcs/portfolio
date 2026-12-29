@@ -183,7 +183,7 @@ export function ContextMenu() {
       role="menu"
       aria-label="Context menu"
       className={cn(
-        "fixed z-[10000] w-[210px] origin-top-left overflow-hidden rounded-xl border border-white/12 bg-[#111111]/95 p-1.5 shadow-2xl backdrop-blur-xl",
+        "fixed z-[10000] w-[210px] origin-top-left overflow-hidden rounded-xl border border-[var(--line-12)] bg-[var(--surface-2)]/95 p-1.5 shadow-2xl backdrop-blur-xl",
       )}
       style={{ left: pos.x, top: pos.y }}
     >
@@ -193,7 +193,7 @@ export function ContextMenu() {
             <div
               key={`d-${i}`}
               role="separator"
-              className="my-1 h-px bg-white/10"
+              className="my-1 h-px bg-[var(--fill-10)]"
             />
           );
         }
@@ -207,9 +207,9 @@ export function ContextMenu() {
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noopener noreferrer" : undefined}
               onClick={close}
-              className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-[#ececec] transition-colors hover:bg-white/8 focus-visible:bg-white/8"
+              className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-[var(--fg-90)] transition-colors hover:bg-[var(--fill-8)] focus-visible:bg-[var(--fill-8)]"
             >
-              <span className="text-white/55">{item.icon}</span>
+              <span className="text-[var(--fg-55)]">{item.icon}</span>
               {item.label}
             </a>
           );
@@ -221,9 +221,9 @@ export function ContextMenu() {
             type="button"
             role="menuitem"
             onClick={item.onClick}
-            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] text-[#ececec] transition-colors hover:bg-white/8 focus-visible:bg-white/8"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] text-[var(--fg-90)] transition-colors hover:bg-[var(--fill-8)] focus-visible:bg-[var(--fill-8)]"
           >
-            <span className="text-white/55">{item.icon}</span>
+            <span className="text-[var(--fg-55)]">{item.icon}</span>
             {item.label}
           </button>
         );

@@ -59,29 +59,29 @@ export function Contact() {
         <div>
           <p
             data-contact-reveal
-            className="mb-4 text-[11px] tracking-[0.28em] text-white/55 uppercase"
+            className="mb-4 text-[11px] tracking-[0.28em] text-[var(--fg-55)] uppercase"
           >
             06 | Contact
           </p>
           <h2
             data-contact-reveal
-            className="font-[family-name:var(--font-display)] text-[clamp(2.6rem,8vw,6rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-[#f2f2f2]"
+            className="font-[family-name:var(--font-display)] text-[clamp(2.6rem,8vw,6rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-[var(--fg)]"
           >
             Let&apos;s build
             <br />
-            <span className="underline decoration-[#f5d76e]/70 decoration-[3px] underline-offset-8">
+            <span className="underline decoration-[var(--hand)]/70 decoration-[3px] underline-offset-8">
               something.
             </span>
           </h2>
           <p
             data-contact-reveal
-            className="mt-6 max-w-md text-[15px] leading-relaxed text-white/60"
+            className="mt-6 max-w-md text-[15px] leading-relaxed text-[var(--fg-60)]"
           >
             Open to collaborations, conversations, and opportunities where
             frontend craft actually matters.
           </p>
 
-          <ul data-contact-reveal className="mt-10 max-w-lg divide-y divide-white/8">
+          <ul data-contact-reveal className="mt-10 max-w-lg divide-y divide-[var(--line-8)]">
             {contacts.map((item) => (
               <li key={item.label}>
                 <a
@@ -95,16 +95,16 @@ export function Contact() {
                   onMouseLeave={resetCursor}
                 >
                   <div>
-                    <p className="text-[11px] tracking-[0.18em] text-white/55 uppercase">
+                    <p className="text-[11px] tracking-[0.18em] text-[var(--fg-55)] uppercase">
                       {item.label}
                     </p>
-                    <p className="mt-1 text-[#eaeaea] transition-colors group-hover:text-[#7dd3fc]">
+                    <p className="mt-1 text-[var(--fg-80)] transition-colors group-hover:text-[var(--accent)]">
                       {item.value}
                     </p>
                   </div>
                   <ArrowUpRight
                     size={18}
-                    className="text-white/30 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#7dd3fc]"
+                    className="text-[var(--fg-30)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
                   />
                 </a>
               </li>
@@ -113,8 +113,8 @@ export function Contact() {
         </div>
 
         <div data-contact-reveal className="relative mx-auto w-full max-w-sm">
-          <div className="relative rotate-2 overflow-hidden rounded-2xl border border-white/12 bg-[#111] p-3 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#0a0a0a]">
+          <div className="relative rotate-2 overflow-hidden rounded-2xl border border-[var(--line-12)] bg-[var(--surface-2)] p-3 shadow-[0_30px_80px_var(--shadow-mid)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[var(--bg-2)]">
               <Image
                 src="/images/mohamed/contact.webp"
                 alt={`${site.name}`}
@@ -123,7 +123,7 @@ export function Contact() {
                 className="object-cover object-[50%_22%]"
               />
             </div>
-            <p className="mt-3 px-1 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/85">
+            <p className="mt-3 px-1 font-[family-name:var(--font-hand)] text-lg text-[var(--hand)]/85">
               Good ideas. Better people.
             </p>
           </div>

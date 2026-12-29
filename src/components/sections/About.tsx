@@ -64,10 +64,10 @@ export function About() {
     >
       <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div data-about-reveal className="relative mx-auto w-full max-w-md">
-          <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(56,120,180,0.16),transparent_70%)] blur-2xl" />
+          <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,var(--ambient-glow),transparent_70%)] blur-2xl" />
           <div
             data-about-img
-            className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c0c0c]"
+            className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[var(--line-10)] bg-[var(--surface)]"
           >
             <Image
               src="/images/mohamed/about.webp"
@@ -77,7 +77,7 @@ export function About() {
               quality={84}
               className="object-cover object-[50%_28%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070707]/75 via-transparent to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/75 via-transparent to-black/10" />
             <div
               className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-soft-light"
               style={{
@@ -86,7 +86,7 @@ export function About() {
               }}
             />
           </div>
-          <p className="absolute -right-2 bottom-10 rotate-[-8deg] font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/85 md:text-xl">
+          <p className="absolute -right-2 bottom-10 rotate-[-8deg] font-[family-name:var(--font-hand)] text-lg text-[var(--hand)]/85 md:text-xl">
             Same curiosity, deeper perspective.
           </p>
         </div>
@@ -94,19 +94,19 @@ export function About() {
         <div>
           <p
             data-about-reveal
-            className="mb-4 text-[11px] tracking-[0.28em] text-white/55 uppercase"
+            className="mb-4 text-[11px] tracking-[0.28em] text-[var(--fg-55)] uppercase"
           >
             03 | About
           </p>
           <h2
             data-about-reveal
-            className="max-w-xl font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f2f2f2]"
+            className="max-w-xl font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[var(--fg)]"
           >
             A CS student who builds for the web.
           </h2>
           <div
             data-about-reveal
-            className="mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-white/60"
+            className="mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-[var(--fg-60)]"
           >
             <p>
               I&apos;m {site.name}, a Computer Science student in Obour who
@@ -122,26 +122,26 @@ export function About() {
 
           <div
             data-about-reveal
-            className="mt-10 rounded-2xl border border-white/12 bg-white/[0.03] p-5 backdrop-blur-sm md:p-6"
+            className="mt-10 rounded-2xl border border-[var(--line-12)] bg-white/[0.03] p-5 backdrop-blur-sm md:p-6"
           >
-            <p className="mb-4 text-[11px] tracking-[0.22em] text-white/55 uppercase">
+            <p className="mb-4 text-[11px] tracking-[0.22em] text-[var(--fg-55)] uppercase">
               CS Foundation
             </p>
             <ul className="grid gap-3 sm:grid-cols-2">
               {csFoundations.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-3 text-sm text-[#ececec]"
+                  className="flex items-center gap-3 text-sm text-[var(--fg-90)]"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#7dd3fc]/75" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/75" />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div data-about-reveal className="mt-6 rounded-2xl border border-white/12 bg-white/[0.02] p-5 md:p-6">
-            <p className="mb-5 text-[11px] tracking-[0.22em] text-white/55 uppercase">
+          <div data-about-reveal className="mt-6 rounded-2xl border border-[var(--line-12)] bg-white/[0.02] p-5 md:p-6">
+            <p className="mb-5 text-[11px] tracking-[0.22em] text-[var(--fg-55)] uppercase">
               The path so far
             </p>
             <ol className="space-y-4">
@@ -150,14 +150,14 @@ export function About() {
                   key={item.id}
                   className="grid gap-1 sm:grid-cols-[92px_1fr] sm:gap-4"
                 >
-                  <span className="text-[10px] tracking-[0.16em] text-[#7dd3fc]/75 uppercase">
+                  <span className="text-[10px] tracking-[0.16em] text-[var(--accent)]/75 uppercase">
                     {item.period}
                   </span>
                   <span>
-                    <span className="text-sm font-medium text-[#ececec]">
+                    <span className="text-sm font-medium text-[var(--fg-90)]">
                       {item.title}
                     </span>
-                    <span className="mt-1 block text-[13px] leading-relaxed text-white/50">
+                    <span className="mt-1 block text-[13px] leading-relaxed text-[var(--fg-50)]">
                       {item.summary}
                     </span>
                   </span>

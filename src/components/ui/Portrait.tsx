@@ -172,7 +172,7 @@ export function Portrait({
     >
       <div
         ref={veilRef}
-        className="pointer-events-none absolute -inset-[18%] z-[1] rounded-[2rem] bg-[#070707]/55 opacity-0"
+        className="pointer-events-none absolute -inset-[18%] z-[1] rounded-[2rem] bg-[var(--bg)]/55 opacity-0"
         aria-hidden
       />
 
@@ -214,11 +214,11 @@ export function Portrait({
               priority={priority}
               sizes={sizes}
               quality={85}
-              className="object-contain object-bottom drop-shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+              className="object-contain object-bottom drop-shadow-[0_30px_80px_var(--shadow-mid)]"
             />
             <div
               className={cn(
-                "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,0.08),transparent_55%)] transition-opacity duration-500",
+                "pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,var(--hair),transparent_55%)] transition-opacity duration-500",
                 framed ? "opacity-100" : "opacity-60",
               )}
             />
@@ -229,14 +229,14 @@ export function Portrait({
             className="pointer-events-none absolute inset-[-2%] scale-[0.96] opacity-0"
             aria-hidden
           >
-            <div className="absolute inset-0 rounded-[1.35rem] border border-white/35 shadow-[0_0_0_1px_rgba(0,0,0,0.4),inset_0_0_40px_rgba(0,0,0,0.25)]" />
-            <div className="absolute top-3 left-3 h-5 w-5 border-t border-l border-white/55" />
-            <div className="absolute top-3 right-3 h-5 w-5 border-t border-r border-white/55" />
-            <div className="absolute bottom-3 left-3 h-5 w-5 border-b border-l border-white/55" />
-            <div className="absolute right-3 bottom-3 h-5 w-5 border-r border-b border-white/55" />
-            <div className="absolute top-1/2 left-4 h-8 w-px -translate-y-1/2 bg-white/25" />
-            <div className="absolute top-1/2 right-4 h-8 w-px -translate-y-1/2 bg-white/25" />
-            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.28em] text-white/55 uppercase">
+            <div className="absolute inset-0 rounded-[1.35rem] border border-[var(--line-35)] shadow-[0_0_0_1px_var(--shadow-soft),inset_0_0_40px_var(--shadow-soft)]" />
+            <div className="absolute top-3 left-3 h-5 w-5 border-t border-l border-[var(--line-55)]" />
+            <div className="absolute top-3 right-3 h-5 w-5 border-t border-r border-[var(--line-55)]" />
+            <div className="absolute bottom-3 left-3 h-5 w-5 border-b border-l border-[var(--line-55)]" />
+            <div className="absolute right-3 bottom-3 h-5 w-5 border-r border-b border-[var(--line-55)]" />
+            <div className="absolute top-1/2 left-4 h-8 w-px -translate-y-1/2 bg-[var(--fill-25)]" />
+            <div className="absolute top-1/2 right-4 h-8 w-px -translate-y-1/2 bg-[var(--fill-25)]" />
+            <p className="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[9px] tracking-[0.28em] text-[var(--fg-55)] uppercase">
               Frame
             </p>
           </div>

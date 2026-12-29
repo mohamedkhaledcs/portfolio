@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/animations/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
 import { experience } from "@/data/experience";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
@@ -38,22 +38,45 @@ export function Experience() {
         scrollTrigger: { trigger: ref.current, start: "top 72%" },
       });
 
-      // A quiet thread that ties one card to the next as the section scrolls.
-      gsap.fromTo(
-        "[data-exp-thread]",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          transformOrigin: "top center",
-          ease: "none",
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 60%",
-            end: "bottom 70%",
-            scrub: 0.6,
-          },
+      // The thread: it lights from the top as you go down and gives the light
+      // back as you come up, with the head riding the scroll position.
+      const fill = ref.current?.querySelector<HTMLElement>("[data-exp-fill]");
+      const head = ref.current?.querySelector<HTMLElement>("[data-exp-head]");
+      const progress = { value: 0 };
+
+      gsap.to(progress, {
+        value: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 65%",
+          end: "bottom 75%",
+          scrub: 0.35,
+          invalidateOnRefresh: true,
         },
-      );
+        onUpdate: () => {
+          const v = progress.value;
+          if (fill) fill.style.transform = `scaleY(${v})`;
+          if (head) {
+            head.style.top = `${v * 100}%`;
+            head.style.opacity = v > 0.004 && v < 0.996 ? "1" : "0";
+          }
+        },
+      });
+
+      // Each card takes its light when the thread reaches it, and loses it
+      // again on the way back up.
+      const items = gsap.utils.toArray<HTMLElement>("[data-exp-card]");
+      items.forEach((card) => {
+        ScrollTrigger.create({
+          trigger: card,
+          start: "top 82%",
+          end: "bottom 38%",
+          onToggle: (self) => {
+            card.dataset.live = self.isActive ? "true" : "false";
+          },
+        });
+      });
     },
     { scope: ref, dependencies: [reduced] },
   );
@@ -94,23 +117,34 @@ export function Experience() {
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-12 max-w-xl">
-          <p className="mb-4 text-[11px] tracking-[0.28em] text-white/55 uppercase">
+          <p className="mb-4 text-[11px] tracking-[0.28em] text-[var(--fg-55)] uppercase">
             04 | Experience
           </p>
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#f2f2f2]">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[var(--fg)]">
             Where I lead, teach and ship.
           </h2>
-          <p className="mt-4 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/85">
+          <p className="mt-4 font-[family-name:var(--font-hand)] text-lg text-[var(--hand)]/85">
             Leading · Teaching · Building
           </p>
         </div>
 
-        <div className="relative">
-          <span
-            data-exp-thread
+        <div className="relative md:pl-9">
+          <div
             aria-hidden
-            className="pointer-events-none absolute top-2 bottom-2 left-0 hidden w-px bg-[linear-gradient(to_bottom,transparent,rgba(125,211,252,0.35),transparent)] md:block"
-          />
+            className="pointer-events-none absolute top-1 bottom-1 left-0 hidden w-px md:block"
+          >
+            <span className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent,var(--line-20),transparent)]" />
+            <span
+              data-exp-fill
+              className="absolute inset-x-0 top-0 h-full origin-top bg-[linear-gradient(to_bottom,var(--accent),var(--accent-45))]"
+              style={{ transform: "scaleY(0)" }}
+            />
+            <span
+              data-exp-head
+              className="absolute left-1/2 h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)] opacity-0 shadow-[0_0_14px_var(--accent-75)]"
+              style={{ top: "0%" }}
+            />
+          </div>
 
           <div className="grid gap-4 md:grid-cols-2 md:gap-5">
             {experience.map((item, index) => (
@@ -126,7 +160,7 @@ export function Experience() {
                     "--my": "0%",
                   } as React.CSSProperties
                 }
-                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 will-change-transform transition-[border-color,background,box-shadow] duration-500 hover:border-[#7dd3fc]/35 hover:bg-white/[0.045] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--line-10)] bg-[var(--fill-4)] p-6 will-change-transform transition-[border-color,background,box-shadow] duration-700 hover:border-[var(--accent)]/35 hover:bg-[var(--fill-5)] hover:shadow-[0_24px_60px_var(--shadow-mid)] data-[live=true]:border-[var(--accent)]/22 data-[live=true]:bg-[var(--fill-5)] data-[live=true]:shadow-[0_24px_60px_var(--shadow-mid)] ${
                   item.rounds?.some((round) => round.detail) ? "md:col-span-2" : ""
                 }`}
               >
@@ -136,19 +170,19 @@ export function Experience() {
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   style={{
                     background:
-                      "radial-gradient(420px circle at var(--mx) var(--my), rgba(125,211,252,0.10), transparent 60%)",
+                      "radial-gradient(420px circle at var(--mx) var(--my), var(--accent-10), transparent 60%)",
                   }}
                 />
 
                 <span
                   aria-hidden
                   data-exp-line
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,rgba(125,211,252,0.75),rgba(125,211,252,0.05))] opacity-60"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,var(--accent-75),var(--accent-5))] opacity-25 transition-opacity duration-700 group-hover:opacity-70 group-data-[live=true]:opacity-70"
                 />
 
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute right-5 bottom-4 font-[family-name:var(--font-display)] text-[44px] leading-none font-semibold text-white/[0.05] transition-colors duration-500 group-hover:text-[#7dd3fc]/20"
+                  className="pointer-events-none absolute right-5 bottom-4 font-[family-name:var(--font-display)] text-[44px] leading-none font-semibold text-[var(--fg-8)] transition-colors duration-700 group-hover:text-[var(--accent)]/20 group-data-[live=true]:text-[var(--accent)]/15"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -157,22 +191,22 @@ export function Experience() {
                   data-exp-inner
                   className="relative mb-5 flex items-center justify-between gap-3"
                 >
-                  <span className="text-[11px] tracking-[0.2em] text-white/45 uppercase">
+                  <span className="text-[11px] tracking-[0.2em] text-[var(--fg-45)] uppercase">
                     {item.period}
                   </span>
-                  <span className="rounded-full border border-white/12 px-2.5 py-1 text-[10px] tracking-[0.14em] text-white/55 uppercase transition-[border-color,color,background] duration-500 group-hover:border-[#7dd3fc]/45 group-hover:bg-[#7dd3fc]/10 group-hover:text-[#bfe9ff]">
+                  <span className="rounded-full border border-[var(--line-12)] px-2.5 py-1 text-[10px] tracking-[0.14em] text-[var(--fg-55)] uppercase transition-[border-color,color,background] duration-500 group-hover:border-[var(--accent)]/45 group-hover:bg-[var(--accent)]/10 group-hover:text-[var(--accent-soft)]">
                     {item.kind}
                   </span>
                 </div>
 
                 <div data-exp-inner className="relative">
-                  <p className="text-[11px] tracking-[0.18em] text-white/55 uppercase">
+                  <p className="text-[11px] tracking-[0.18em] text-[var(--fg-55)] uppercase">
                     {item.organization}
                   </p>
-                  <h3 className="mt-2 text-xl font-medium tracking-tight text-[#f2f2f2]">
+                  <h3 className="mt-2 text-xl font-medium tracking-tight text-[var(--fg)]">
                     {item.role}
                   </h3>
-                  <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-white/58">
+                  <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-[var(--fg-58)]">
                     {item.description}
                   </p>
 
@@ -181,9 +215,9 @@ export function Experience() {
                       {item.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2.5 text-[13px] leading-relaxed text-white/50"
+                          className="flex items-start gap-2.5 text-[13px] leading-relaxed text-[var(--fg-50)]"
                         >
-                          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#7dd3fc]/60 transition-transform duration-500 group-hover:scale-150" />
+                          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]/60 transition-transform duration-500 group-hover:scale-150" />
                           {point}
                         </li>
                       ))}
@@ -196,13 +230,13 @@ export function Experience() {
                         <li
                           key={`${round.label}-${i}`}
                           style={{ transitionDelay: `${i * 45}ms` }}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5 transition-[border-color,background,transform] duration-500 group-hover:translate-x-0.5 group-hover:border-[#7dd3fc]/25 group-hover:bg-white/[0.05]"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[var(--line-10)] bg-[var(--fill-4)] px-3 py-2.5 transition-[border-color,background,transform] duration-500 group-hover:translate-x-0.5 group-hover:border-[var(--accent)]/25 group-hover:bg-[var(--fill-8)]"
                         >
-                          <span className="text-[12px] tracking-[0.06em] text-[#ececec]">
+                          <span className="text-[12px] tracking-[0.06em] text-[var(--fg-90)]">
                             {round.label}
                           </span>
                           {round.detail && (
-                            <span className="text-[10px] tracking-[0.14em] text-white/40 uppercase">
+                            <span className="text-[10px] tracking-[0.14em] text-[var(--fg-40)] uppercase">
                               {round.detail}
                             </span>
                           )}
@@ -212,12 +246,12 @@ export function Experience() {
                   )}
                 </div>
 
-                <ul className="relative mt-auto flex flex-wrap gap-2 pt-6">
+                <ul className="relative mt-auto flex flex-wrap gap-2 pt-6 pr-14">
                   {item.topics.map((topic, i) => (
                     <li
                       key={topic}
                       style={{ transitionDelay: `${i * 40}ms` }}
-                      className="rounded-full border border-white/12 px-2.5 py-1 text-[10px] tracking-[0.12em] text-white/55 uppercase transition-[border-color,color,transform,background] duration-500 group-hover:-translate-y-0.5 group-hover:border-[#7dd3fc]/30 group-hover:bg-[#7dd3fc]/5 group-hover:text-white/80"
+                      className="rounded-full border border-[var(--line-12)] px-2.5 py-1 text-[10px] tracking-[0.12em] text-[var(--fg-55)] uppercase transition-[border-color,color,transform,background] duration-500 group-hover:-translate-y-0.5 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent)]/5 group-hover:text-[var(--fg-80)]"
                     >
                       {topic}
                     </li>

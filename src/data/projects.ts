@@ -126,7 +126,7 @@ const ordered: ProjectInput[] = [
     tech: ["Next.js", "TypeScript", "ASP.NET Core", "C#", "PostgreSQL"],
     sourceUrl: "https://github.com/mohamedkhaledcs/LearnCS",
     image: "/projects/learncs-cover.webp",
-    accent: "#7dd3fc",
+    accent: "var(--accent)",
     highlights: [
       "9 learning paths and 40 concepts",
       "480 questions with explanations",
@@ -169,7 +169,7 @@ const ordered: ProjectInput[] = [
     embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/nova-script",
     image: "/projects/nova.webp",
-    accent: "#38bdf8",
+    accent: "var(--accent)",
     highlights: [
       "Mission planning under a fixed budget",
       "Spacecraft parts with real trade offs between mass, cost and performance",

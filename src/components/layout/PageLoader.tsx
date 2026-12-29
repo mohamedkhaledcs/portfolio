@@ -41,19 +41,19 @@ export function PageLoader({ onDone }: { onDone: () => void }) {
   return (
     <div
       id="page-loader"
-      className="fixed inset-0 z-[10001] flex flex-col items-center justify-center bg-[#070707]"
+      className="fixed inset-0 z-[10001] flex flex-col items-center justify-center bg-[var(--bg)]"
     >
-      <p className="mb-8 text-[11px] tracking-[0.35em] text-white/45 uppercase">
+      <p className="mb-8 text-[11px] tracking-[0.35em] text-[var(--fg-45)] uppercase">
         {site.name}
       </p>
       <div className="relative mb-6 h-14 w-14">
-        <div className="absolute inset-0 animate-spin rounded-full border border-white/10 border-t-[#7dd3fc]/70" />
+        <div className="absolute inset-0 animate-spin rounded-full border border-[var(--line-10)] border-t-[var(--accent)]/70" />
       </div>
-      <p className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[#f2f2f2] tabular-nums">
+      <p className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)] tabular-nums">
         {String(progress).padStart(2, "0")}
-        <span className="text-lg text-white/40">%</span>
+        <span className="text-lg text-[var(--fg-40)]">%</span>
       </p>
-      <p className="mt-4 text-[11px] tracking-[0.2em] text-white/35 uppercase">
+      <p className="mt-4 text-[11px] tracking-[0.2em] text-[var(--fg-35)] uppercase">
         Turning ideas into interfaces
       </p>
     </div>

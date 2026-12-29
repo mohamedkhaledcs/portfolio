@@ -47,7 +47,7 @@ export function ScrollProgress() {
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#7dd3fc]/70 via-[#7dd3fc]/45 to-transparent"
+        className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[var(--accent)]/70 via-[var(--accent)]/45 to-transparent"
       />
     </div>
   );

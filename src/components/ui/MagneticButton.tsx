@@ -53,7 +53,7 @@ export function MagneticButton(props: AsButton | AsAnchor) {
   };
 
   const sharedClass = cn(
-    "group inline-flex items-center gap-2 rounded-full border border-white/18 px-6 py-3 text-[12px] font-medium tracking-[0.18em] text-[#f2f2f2] uppercase transition-[border-color,box-shadow,background,transform] duration-300 hover:border-[#7dd3fc]/40 hover:bg-white/[0.04] hover:shadow-[0_0_28px_rgba(125,211,252,0.12)] active:scale-[0.97]",
+    "group inline-flex items-center gap-2 rounded-full border border-[var(--line-18)] px-6 py-3 text-[12px] font-medium tracking-[0.18em] text-[var(--fg)] uppercase transition-[border-color,box-shadow,background,transform] duration-300 hover:border-[var(--accent)]/40 hover:bg-[var(--fill-4)] hover:shadow-[0_0_28px_var(--accent-12)] active:scale-[0.97]",
     className,
   );
 

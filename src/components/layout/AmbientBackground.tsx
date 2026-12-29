@@ -42,15 +42,16 @@ export function AmbientBackground() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       aria-hidden
     >
-      <div className="absolute inset-0 bg-[#070707]" />
+      <div className="absolute inset-0 bg-[var(--bg)]" />
+      <div className="absolute inset-0 bg-[image:var(--page-wash)]" />
 
       <div
         data-layer
         data-depth="0.3"
-        className="absolute inset-0 opacity-[0.35]"
+        className="absolute inset-0 opacity-[0.55]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+            "linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage:
             "radial-gradient(ellipse at center, black 20%, transparent 75%)",
@@ -60,7 +61,13 @@ export function AmbientBackground() {
       <div
         data-layer
         data-depth="0.6"
-        className="absolute -top-24 left-1/2 h-[520px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(56,120,180,0.14),transparent_65%)] blur-3xl"
+        className="absolute -top-24 left-1/2 h-[520px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--ambient-glow),transparent_65%)] blur-3xl"
+      />
+
+      <div
+        data-layer
+        data-depth="0.45"
+        className="absolute -bottom-48 -left-40 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,var(--ambient-glow-2),transparent_70%)] blur-3xl"
       />
 
     </div>

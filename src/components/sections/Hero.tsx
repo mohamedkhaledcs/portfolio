@@ -353,17 +353,17 @@ export function Hero() {
         <div className="relative z-20 max-w-xl">
           <p
             data-hero-kicker
-            className="mb-5 text-[11px] tracking-[0.28em] text-white/55 uppercase"
+            className="mb-5 text-[11px] tracking-[0.28em] text-[var(--fg-55)] uppercase"
           >
             01 | Hero
           </p>
 
           <h1
             data-hero-title
-            className="font-[family-name:var(--font-display)] text-[clamp(2.8rem,8vw,6.5rem)] leading-[0.9] font-semibold tracking-[-0.04em] text-[#f4f4f4]"
+            className="font-[family-name:var(--font-display)] text-[clamp(2.8rem,8vw,6.5rem)] leading-[0.9] font-semibold tracking-[-0.04em] text-[var(--fg-strong)]"
           >
             <span className="block">{site.name.split(" ")[0]}</span>
-            <span className="block text-white/90">
+            <span className="block text-[var(--fg-90)]">
               {site.name.split(" ")[1]}
             </span>
           </h1>
@@ -378,7 +378,7 @@ export function Hero() {
 
           <p
             data-hero-sub
-            className="mt-5 max-w-md text-[15px] leading-relaxed text-white/60"
+            className="mt-5 max-w-md text-[15px] leading-relaxed text-[var(--fg-60)]"
           >
             {site.tagline}
           </p>
@@ -387,23 +387,23 @@ export function Hero() {
             <MagneticButton href="#work">Explore Work</MagneticButton>
             <a
               href="#about"
-              className="inline-flex items-center gap-1 text-[12px] tracking-[0.16em] text-white/55 uppercase transition-colors hover:text-white/85"
+              className="inline-flex items-center gap-1 text-[12px] tracking-[0.16em] text-[var(--fg-55)] uppercase transition-colors hover:text-[var(--fg-85)]"
             >
               About me <ArrowUpRight size={14} />
             </a>
           </div>
 
-          <div className="mt-12 flex gap-8 border-t border-white/10 pt-6 text-[11px] tracking-[0.16em] text-white/50 uppercase">
+          <div className="mt-12 flex gap-8 border-t border-[var(--line-10)] pt-6 text-[11px] tracking-[0.16em] text-[var(--fg-50)] uppercase">
             <div>
-              <div className="mb-1 text-white/75">2027</div>
+              <div className="mb-1 text-[var(--fg-75)]">2027</div>
               Graduation
             </div>
             <div>
-              <div className="mb-1 text-white/75">CS</div>
+              <div className="mb-1 text-[var(--fg-75)]">CS</div>
               Student
             </div>
             <div>
-              <div className="mb-1 text-white/75">8</div>
+              <div className="mb-1 text-[var(--fg-75)]">8</div>
               Projects
             </div>
           </div>
@@ -415,14 +415,14 @@ export function Hero() {
         >
           <div
             data-hero-glow
-            className="pointer-events-none absolute -inset-6 rounded-[2.6rem] bg-[radial-gradient(ellipse_at_60%_25%,rgba(125,211,252,0.22),transparent_62%)] blur-2xl"
+            className="pointer-events-none absolute -inset-6 rounded-[2.6rem] bg-[radial-gradient(ellipse_at_60%_25%,var(--accent-22),transparent_62%)] blur-2xl"
             aria-hidden
           />
 
           <div
             data-hero-float
             data-depth="0.7"
-            className={`pointer-events-none absolute top-[10%] left-[-4%] z-20 hidden rounded-xl border border-white/12 bg-[#0c0c0c]/85 px-3 py-2 font-mono text-[10px] text-white/55 backdrop-blur-md transition-opacity duration-500 md:block ${locked ? "opacity-0" : "opacity-100"}`}
+            className={`pointer-events-none absolute top-[10%] left-[-4%] z-20 hidden rounded-xl border border-[var(--line-12)] bg-[var(--surface)]/85 px-3 py-2 font-mono text-[10px] text-[var(--fg-55)] backdrop-blur-md transition-opacity duration-500 md:block ${locked ? "opacity-0" : "opacity-100"}`}
           >
             {`const developer = {`}
             <br />
@@ -434,7 +434,7 @@ export function Hero() {
           <div
             data-hero-float
             data-depth="1.1"
-            className={`pointer-events-none absolute top-[6%] right-[2%] z-20 rotate-3 rounded-lg border border-white/12 bg-white/[0.045] px-3 py-2 text-[10px] tracking-[0.14em] text-white/55 uppercase backdrop-blur-sm transition-opacity duration-500 ${locked ? "opacity-0" : "opacity-100"}`}
+            className={`pointer-events-none absolute top-[6%] right-[2%] z-20 rotate-3 rounded-lg border border-[var(--line-12)] bg-[var(--fill-5)] px-3 py-2 text-[10px] tracking-[0.14em] text-[var(--fg-55)] uppercase backdrop-blur-sm transition-opacity duration-500 ${locked ? "opacity-0" : "opacity-100"}`}
           >
             React · Next.js · Craft
           </div>
@@ -452,7 +452,7 @@ export function Hero() {
             onPointerMove={onPointerMove}
             onPointerLeave={onPointerLeave}
             style={{ perspective: "1100px" }}
-            className="relative h-full w-full cursor-pointer overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] transition-[border-color] duration-500 will-change-transform hover:border-white/25 focus-visible:border-white/40"
+            className="relative h-full w-full cursor-pointer overflow-hidden rounded-[1.8rem] border border-[var(--line-12)] bg-[var(--surface)] shadow-[0_40px_120px_var(--shadow-strong)] transition-[border-color] duration-500 will-change-transform hover:border-[var(--line-25)] focus-visible:border-[var(--line-40)]"
           >
             <div
               ref={tiltRef}
@@ -479,9 +479,9 @@ export function Hero() {
                   "--my": "42%",
                   "--spot-r": "0px",
                   WebkitMaskImage:
-                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.72) 46%, transparent 74%)",
+                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 46%, transparent 74%)",
                   maskImage:
-                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.72) 46%, transparent 74%)",
+                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 46%, transparent 74%)",
                 } as React.CSSProperties}
               >
                 <Image
@@ -492,8 +492,7 @@ export function Hero() {
                   quality={80}
                   className="object-cover object-[50%_18%]"
                   style={{
-                    filter:
-                      "grayscale(1) contrast(1.35) brightness(1.05) sepia(0.45) hue-rotate(150deg) saturate(2.6)",
+                    filter: "var(--duotone-filter)",
                   }}
                 />
               </div>
@@ -501,12 +500,12 @@ export function Hero() {
               <div
                 ref={shockRef}
                 aria-hidden
-                className="pointer-events-none absolute top-0 left-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#7dd3fc]/70 opacity-0"
+                className="pointer-events-none absolute top-0 left-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--accent)]/70 opacity-0"
               />
             </div>
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070707]/70 via-transparent to-black/10" />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_15%,rgba(255,255,255,0.10),transparent_55%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg)]/70 via-transparent to-black/10" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_15%,var(--hair),transparent_55%)]" />
 
             <div
               data-hero-curtains
@@ -517,7 +516,7 @@ export function Hero() {
                 <span
                   key={i}
                   data-hero-curtain
-                  className="h-full flex-1 bg-[#080808]"
+                  className="h-full flex-1 bg-[var(--bg-2)]"
                 />
               ))}
             </div>
@@ -527,35 +526,35 @@ export function Hero() {
               className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[55%] opacity-0"
               style={{
                 background:
-                  "linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.14) 45%, rgba(255,255,255,0.02) 62%, transparent 100%)",
+                  "linear-gradient(100deg, transparent 0%, var(--hair-strong) 45%, var(--hair-soft) 62%, transparent 100%)",
               }}
               aria-hidden
             />
 
             <div
-              className={`pointer-events-none absolute bottom-4 left-4 z-30 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase backdrop-blur-sm transition-all duration-500 ${
+              className={`pointer-events-none absolute bottom-4 left-4 z-30 rounded-full border border-[var(--line-20)] bg-[var(--surface)]/80 px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase backdrop-blur-sm transition-all duration-500 ${
                 active ? "opacity-0" : "opacity-100"
-              } ${isTouch ? "text-white/55" : "hidden md:block text-white/70"}`}
+              } ${isTouch ? "text-[var(--fg-55)]" : "hidden md:block text-[var(--fg-70)]"}`}
               aria-hidden
             >
               Click the photo
             </div>
 
             <div
-              className={`absolute inset-x-3 top-3 z-30 rounded-2xl border border-white/15 bg-[#0b0b0b]/80 p-4 backdrop-blur-md transition-all duration-500 ${
+              className={`absolute inset-x-3 top-3 z-30 rounded-2xl border border-[var(--line-15)] bg-[var(--surface-3)]/80 p-4 backdrop-blur-md transition-all duration-500 ${
                 locked
                   ? "translate-y-0 opacity-100"
                   : "pointer-events-none translate-y-3 opacity-0"
               }`}
               onClick={(event) => event.stopPropagation()}
             >
-              <p className="text-[10px] tracking-[0.22em] text-[#7dd3fc] uppercase">
+              <p className="text-[10px] tracking-[0.22em] text-[var(--accent)] uppercase">
                 Open to work
               </p>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-[15px] leading-snug font-medium text-white">
+              <p className="mt-2 font-[family-name:var(--font-display)] text-[15px] leading-snug font-medium text-[var(--fg)]">
                 Frontend developer, looking for the next team or project.
               </p>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-white/60">
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--fg-60)]">
                 A company, a freelance job, or a business that needs something
                 built. If you have an idea, I would like to hear it.
               </p>
@@ -563,7 +562,7 @@ export function Hero() {
                 <a
                   href={`mailto:${site.email}`}
                   onClick={(event) => event.stopPropagation()}
-                  className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] tracking-[0.12em] text-white uppercase transition-colors hover:bg-white/20"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--line-25)] bg-[var(--fill-10)] px-3 py-1.5 text-[11px] tracking-[0.12em] text-[var(--fg)] uppercase transition-colors hover:bg-[var(--fill-20)]"
                 >
                   Email me
                 </a>
@@ -572,7 +571,7 @@ export function Hero() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={(event) => event.stopPropagation()}
-                  className="text-[11px] tracking-[0.12em] text-white/55 uppercase transition-colors hover:text-white/85"
+                  className="text-[11px] tracking-[0.12em] text-[var(--fg-55)] uppercase transition-colors hover:text-[var(--fg-85)]"
                 >
                   LinkedIn
                 </a>
@@ -582,20 +581,20 @@ export function Hero() {
 
           <div
             data-hero-frame
-            className="pointer-events-none absolute -inset-3 rounded-[2.2rem] border border-white/10"
+            className="pointer-events-none absolute -inset-3 rounded-[2.2rem] border border-[var(--line-10)]"
           />
 
           <p
             data-hero-float
             data-depth="0.9"
-            className="pointer-events-none absolute right-[6%] bottom-[10%] z-20 -rotate-2 font-[family-name:var(--font-hand)] text-lg text-[#f5d76e]/90 md:text-xl"
+            className="pointer-events-none absolute right-[6%] bottom-[10%] z-20 -rotate-2 font-[family-name:var(--font-hand)] text-lg text-[var(--hand)]/90 md:text-xl"
           >
             Turn ideas into interfaces
           </p>
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#070707] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
     </section>
   );
 }
