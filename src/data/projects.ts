@@ -117,9 +117,9 @@ const ordered: ProjectInput[] = [
     id: "learncs",
     title: "LearnCS",
     description:
-      "A bilingual Computer Science learning platform: 9 paths, 40 concepts, 480 questions, and 19 interactive visualizers, with a Next.js front end and an ASP.NET Core backend over PostgreSQL.",
+      "A bilingual Computer Science learning platform: 14 paths, 80 units, 2,546 questions and 19 interactive visualizers, with a Next.js front end and an ASP.NET Core backend over PostgreSQL.",
     summary:
-      "A bilingual Computer Science learning platform: 9 paths, 40 concepts, 480 questions and 19 interactive visualizers, with a Next.js front end over an ASP.NET Core API.",
+      "A bilingual Computer Science learning platform: 14 paths, 80 units, 2,546 questions and 19 interactive visualizers, with a Next.js front end over an ASP.NET Core API.",
     role: "Full stack build",
     context: "Full stack · Education",
     year: "2025",
@@ -128,8 +128,8 @@ const ordered: ProjectInput[] = [
     image: "/projects/learncs-cover.webp",
     accent: "var(--accent)",
     highlights: [
-      "9 learning paths and 40 concepts",
-      "480 questions with explanations",
+      "14 learning paths and 80 units",
+      "2,546 questions with explanations",
       "19 interactive visualizers for data structures and algorithms",
       "Arabic and English with full RTL and LTR switching",
       "Progress tracked per concept",
@@ -142,7 +142,7 @@ const ordered: ProjectInput[] = [
       },
       {
         heading: "What I built",
-        body: "Nine paths that move from programming basics to data structures, algorithms and databases. Each concept has a short explanation, a visualizer you can step through, and questions that check the idea rather than the wording.",
+        body: "Fourteen paths that move from programming basics to data structures, algorithms and databases. Each unit has a short explanation, a visualizer you can step through, and questions that check the idea rather than the wording.",
       },
       {
         heading: "Bilingual from the start",
