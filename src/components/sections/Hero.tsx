@@ -32,13 +32,8 @@ export function Hero() {
         .from("[data-hero-cta]", { y: 16, opacity: 0, duration: 0.55 }, "-=0.3")
         .from(
           "[data-hero-visual]",
-          { clipPath: "inset(12% 18% 12% 18%)", opacity: 0, duration: 1.1 },
+          { opacity: 0, duration: 0.8 },
           "-=0.85",
-        )
-        .from(
-          "[data-hero-frame]",
-          { scale: 1.12, opacity: 0, duration: 1.2 },
-          "-=0.9",
         )
         .from(
           "[data-hero-float]",
@@ -48,6 +43,63 @@ export function Hero() {
 
       const section = sectionRef.current;
       if (!section) return;
+
+      const reveal = gsap.timeline({ delay: 1.55 });
+      reveal
+        .fromTo(
+          "[data-hero-curtain]",
+          { yPercent: 0 },
+          {
+            yPercent: 101,
+            duration: 0.95,
+            ease: "power3.inOut",
+            stagger: 0.065,
+          },
+        )
+        .from(
+          "[data-hero-kenburns]",
+          { scale: 1.16, duration: 1.7, ease: "power2.out" },
+          "-=0.6",
+        )
+        .fromTo(
+          "[data-hero-frame]",
+          { scale: 1.1, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 1.1, ease: "power3.out" },
+          "-=1.3",
+        );
+
+      gsap.fromTo(
+        "[data-hero-kenburns]",
+        { scale: 1.02, xPercent: 0.6, yPercent: -0.6 },
+        {
+          scale: 1.09,
+          xPercent: -1.4,
+          yPercent: 1.4,
+          duration: 18,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          delay: 3.2,
+          immediateRender: false,
+        },
+      );
+
+      gsap.fromTo(
+        "[data-hero-sweep]",
+        { xPercent: -140, opacity: 0 },
+        {
+          xPercent: 240,
+          opacity: 1,
+          duration: 2,
+          ease: "power2.inOut",
+          repeat: -1,
+          repeatDelay: 6.5,
+          delay: 3,
+          immediateRender: false,
+        },
+      );
+
+
 
       const floats = gsap.utils.toArray<HTMLElement>("[data-hero-float]");
       floats.forEach((el, i) => {
@@ -61,14 +113,9 @@ export function Hero() {
         });
       });
 
-      const tilt = section.querySelector<HTMLElement>("[data-hero-tilt]");
-      const glare = section.querySelector<HTMLElement>("[data-hero-glare]");
-
       const onMove = (e: MouseEvent) => {
         const rect = section.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-
         floats.forEach((el) => {
           const depth = Number(el.dataset.depth || 1);
           gsap.to(el, {
@@ -78,43 +125,9 @@ export function Hero() {
             overwrite: "auto",
           });
         });
-
-        if (tilt) {
-          gsap.to(tilt, {
-            rotateY: x * 14,
-            rotateX: -y * 10,
-            transformPerspective: 1200,
-            duration: 0.7,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        }
-
-        if (glare) {
-          const gx = ((e.clientX - rect.left) / rect.width) * 100;
-          const gy = ((e.clientY - rect.top) / rect.height) * 100;
-          glare.style.setProperty("--glare-x", `${gx}%`);
-          glare.style.setProperty("--glare-y", `${gy}%`);
-          gsap.to(glare, { opacity: 1, duration: 0.4, overwrite: "auto" });
-        }
-      };
-
-      const onLeave = () => {
-        if (tilt) {
-          gsap.to(tilt, {
-            rotateX: 0,
-            rotateY: 0,
-            duration: 0.9,
-            ease: "power3.out",
-          });
-        }
-        if (glare) {
-          gsap.to(glare, { opacity: 0, duration: 0.5 });
-        }
       };
 
       section.addEventListener("mousemove", onMove);
-      section.addEventListener("mouseleave", onLeave);
 
       // The photo stays with you: it drifts and settles instead of fading out.
       gsap.fromTo(
@@ -151,7 +164,6 @@ export function Hero() {
 
       return () => {
         section.removeEventListener("mousemove", onMove);
-        section.removeEventListener("mouseleave", onLeave);
       };
     },
     { scope: sectionRef, dependencies: [reduced] },
@@ -254,13 +266,10 @@ export function Hero() {
           </div>
 
           <div
-            data-hero-tilt
-            className="relative h-full w-full [transform-style:preserve-3d] will-change-transform"
+            data-hero-photo
+            className="relative h-full w-full overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] will-change-transform"
           >
-            <div
-              data-hero-photo
-              className="relative h-full w-full overflow-hidden rounded-[1.8rem] border border-white/12 bg-[#0c0c0c] shadow-[0_40px_120px_rgba(0,0,0,0.65)] will-change-transform"
-            >
+            <div data-hero-kenburns className="absolute inset-0 will-change-transform">
               <Image
                 src="/images/mohamed/hero.webp"
                 alt={`${site.name}, frontend developer`}
@@ -268,44 +277,41 @@ export function Hero() {
                 priority
                 sizes="(max-width: 768px) 85vw, 460px"
                 quality={86}
-                className="object-cover object-[50%_20%]"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070707]/70 via-transparent to-black/10" />
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_15%,rgba(255,255,255,0.10),transparent_55%)]" />
-              <div
-                data-hero-glare
-                className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light"
-                style={{
-                  background:
-                    "radial-gradient(340px circle at var(--glare-x, 50%) var(--glare-y, 40%), rgba(255,255,255,0.5), transparent 65%)",
-                }}
+                className="object-cover object-[50%_18%]"
               />
             </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070707]/70 via-transparent to-black/10" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_15%,rgba(255,255,255,0.10),transparent_55%)]" />
+
             <div
-              data-hero-frame
-              className="pointer-events-none absolute -inset-3 rounded-[2.2rem] border border-white/10"
+              data-hero-curtains
+              className={`pointer-events-none absolute inset-0 z-10 flex ${reduced ? "hidden" : ""}`}
+              aria-hidden
+            >
+              {Array.from({ length: 7 }).map((_, i) => (
+                <span
+                  key={i}
+                  data-hero-curtain
+                  className="h-full flex-1 bg-[#080808]"
+                />
+              ))}
+            </div>
+
+            <div
+              data-hero-sweep
+              className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[55%] opacity-0"
+              style={{
+                background:
+                  "linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.14) 45%, rgba(255,255,255,0.02) 62%, transparent 100%)",
+              }}
+              aria-hidden
             />
           </div>
 
           <div
-            data-hero-float
-            data-depth="1.25"
-            className="absolute bottom-3 left-1 z-30 w-[42%] rotate-[-7deg] rounded-xl border border-white/14 bg-[#0d0d0d] p-1.5 shadow-[0_26px_60px_rgba(0,0,0,0.6)] md:-left-12 md:w-[38%]"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-              <Image
-                src="/images/mohamed/wide.webp"
-                alt={`${site.name} at an event`}
-                fill
-                sizes="220px"
-                quality={78}
-                className="object-cover object-[50%_38%]"
-              />
-            </div>
-            <p className="px-1.5 pt-1.5 pb-0.5 font-[family-name:var(--font-hand)] text-[11px] text-[#f5d76e]/85">
-              2026
-            </p>
-          </div>
+            data-hero-frame
+            className="pointer-events-none absolute -inset-3 rounded-[2.2rem] border border-white/10"
+          />
 
           <p
             data-hero-float
