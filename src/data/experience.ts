@@ -1,55 +1,72 @@
+export type ExperienceRound = {
+  label: string;
+  detail?: string;
+};
+
 export type ExperienceItem = {
   id: string;
+  kind: string;
   period: string;
   organization: string;
   role: string;
   description: string;
   points: string[];
+  rounds?: ExperienceRound[];
   topics: string[];
 };
 
+// Kept as a list so a new entry is one object: copy a block, change the fields.
 export const experience: ExperienceItem[] = [
   {
     id: "ieee",
+    kind: "Lead",
     period: "Present",
     organization: "IEEE Obour CS Student Branch",
     role: "Front-End Track Lead",
     description:
-      "Leading the front-end track: planning what gets taught, running the sessions, and mentoring students who are starting with React and the web.",
+      "I run the front-end track at IEEE Obour: deciding what gets taught, leading the sessions, and mentoring students through their first real React work.",
     points: [
-      "Runs the front-end track and its sessions",
+      "Plans the track and runs its sessions",
       "Mentors students on React and Next.js",
-      "Builds the examples and material the track uses",
+      "Writes the examples and material the sessions use",
     ],
     topics: ["Leadership", "React", "Teaching"],
   },
   {
     id: "gdg",
+    kind: "Mentoring",
     period: "Former",
-    organization: "GDG",
+    organization: "GDG Obour",
     role: "Frontend Mentor",
     description:
-      "Mentored front-end learners, reviewed their work, and helped them get from tutorials to something they built and shipped themselves.",
+      "Mentored front-end learners and reviewed their work, helping them get past tutorials to something they built and shipped themselves.",
     points: ["Mentored front-end learners", "Reviewed projects and gave feedback"],
     topics: ["Mentorship", "Frontend"],
   },
   {
     id: "iti",
+    kind: "Training",
     period: "2025",
-    organization: "ITI",
+    organization: "Information Technology Institute",
     role: "Frontend Trainee",
     description:
-      "Completed three rounds of training at the Information Technology Institute, covering front-end development and software testing fundamentals.",
-    points: ["Front-end development track", "Software testing fundamentals"],
+      "Three rounds of training at ITI, covering front-end development and software testing fundamentals.",
+    points: [],
+    rounds: [
+      { label: "Round 1" },
+      { label: "Round 2" },
+      { label: "Round 3" },
+    ],
     topics: ["React", "Testing", "Frontend"],
   },
   {
     id: "sharebite",
+    kind: "Graduation project",
     period: "2026 / 27",
-    organization: "Graduation project",
+    organization: "Obour Institutes",
     role: "ShareBite · team of nine",
     description:
-      "A food-surplus platform that connects donors with charities: React and Next.js web app, ASP.NET Web API, Flutter mobile and SQL Server.",
+      "A food-surplus platform that connects donors with charities: a React and Next.js web app, an ASP.NET Web API, a Flutter mobile app and SQL Server.",
     points: [
       "System analysis, ERD and the project book",
       "Web app in React and Next.js",
@@ -59,9 +76,10 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "al-meezan",
+    kind: "Client work",
     period: "2026",
-    organization: "Client work",
-    role: "Al-Meezan, legal platform",
+    organization: "Al-Meezan",
+    role: "Legal platform",
     description:
       "A paid client build in Next.js: a legal platform taken from the client's own prototype and requirements to a working front end.",
     points: ["Next.js front end", "Built from the client's prototype"],

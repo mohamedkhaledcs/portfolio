@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/animations/gsap";
 import { experience } from "@/data/experience";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
@@ -52,14 +51,16 @@ export function Experience() {
             <article
               key={item.id}
               data-exp-card
-              className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-[border-color,background,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.035]"
+              className={`group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-[border-color,background,transform] duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.035] ${
+                item.rounds ? "md:col-span-2" : ""
+              }`}
             >
-              <div className="mb-6 flex items-start justify-between gap-3">
-                <span className="text-[11px] tracking-[0.2em] text-white/45 uppercase transition-colors group-hover:text-[#7dd3fc]/70">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <span className="text-[11px] tracking-[0.2em] text-white/45 uppercase">
                   {item.period}
                 </span>
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 text-white/50 transition-colors group-hover:border-[#7dd3fc]/35 group-hover:text-[#7dd3fc]">
-                  <ArrowUpRight size={15} />
+                <span className="rounded-full border border-white/12 px-2.5 py-1 text-[10px] tracking-[0.14em] text-white/55 uppercase transition-colors group-hover:border-[#7dd3fc]/35 group-hover:text-[#7dd3fc]/80">
+                  {item.kind}
                 </span>
               </div>
 
@@ -69,21 +70,43 @@ export function Experience() {
               <h3 className="mt-2 text-xl font-medium tracking-tight text-[#f2f2f2]">
                 {item.role}
               </h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-white/58">
+              <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-white/58">
                 {item.description}
               </p>
 
-              <ul className="mt-4 space-y-1.5">
-                {item.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2.5 text-[13px] leading-relaxed text-white/50"
-                  >
-                    <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#7dd3fc]/60" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              {item.points.length > 0 && (
+                <ul className="mt-4 space-y-1.5">
+                  {item.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-[13px] leading-relaxed text-white/50"
+                    >
+                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#7dd3fc]/60" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {item.rounds && (
+                <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+                  {item.rounds.map((round) => (
+                    <li
+                      key={round.label}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5"
+                    >
+                      <span className="text-[12px] tracking-[0.06em] text-[#ececec]">
+                        {round.label}
+                      </span>
+                      {round.detail && (
+                        <span className="text-[10px] tracking-[0.14em] text-white/40 uppercase">
+                          {round.detail}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <ul className="mt-auto flex flex-wrap gap-2 pt-6">
                 {item.topics.map((topic) => (
