@@ -43,14 +43,16 @@ function CaseHeader({ title }: { title: string }) {
           {title}
         </span>
 
-        <Link
-          href="/resume"
+        <a
+          href={site.resume}
+          target="_blank"
+          rel="noreferrer"
           className="rounded-full border border-white/18 px-4 py-1.5 text-[11px] font-medium tracking-[0.18em] text-[#f2f2f2] uppercase transition-[border-color,background] duration-300 hover:border-[#7dd3fc]/45 hover:bg-white/4"
           onMouseEnter={() => setCursor("button")}
           onMouseLeave={resetCursor}
         >
           Resume
-        </Link>
+        </a>
       </div>
     </header>
   );
