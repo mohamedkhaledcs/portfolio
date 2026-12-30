@@ -111,7 +111,6 @@ export const experience: ExperienceItem[] = [
     description:
       "A team of six built this over 15 to 20 days. I took the restaurant side itself, the backend, and the backend methods behind it: customers see what is free before they leave the house, book the table, order from the menu and pay however they want.",
     points: [
-      "Restaurant side, backend, and the backend methods",
       "Book a table and see online whether tables are free",
       "Order from the place, or book a table and go",
       "Pay online or on site",

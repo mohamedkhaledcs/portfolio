@@ -484,9 +484,9 @@ export function Hero() {
                   "--my": "42%",
                   "--spot-r": "0px",
                   WebkitMaskImage:
-                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 46%, transparent 74%)",
+                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, var(--shadow-mid) 46%, transparent 74%)",
                   maskImage:
-                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 46%, transparent 74%)",
+                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, var(--shadow-mid) 46%, transparent 74%)",
                 } as React.CSSProperties}
               >
                 <Image
