@@ -317,6 +317,56 @@ function ProjectCard({
   );
 }
 
+function ProjectRow({
+  project,
+}: {
+  project: (typeof projects)[number];
+}) {
+  return (
+    <li>
+      <Link
+        href={`/work/${project.id}`}
+        aria-label={`Open the ${project.title} case study`}
+        className="group/row flex items-center gap-3.5 border-b border-[var(--line-10)] py-3.5 active:bg-[var(--fill-5)]"
+      >
+        <span
+          className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[var(--line-12)]"
+          style={{
+            background: `linear-gradient(145deg, ${project.accent}28, var(--surface-2) 52%, var(--bg-2))`,
+          }}
+        >
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes="56px"
+              quality={70}
+              className="object-cover object-top"
+            />
+          ) : null}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline gap-2">
+            <span className="text-[10px] tabular-nums text-[var(--fg-40)]">
+              {project.number}
+            </span>
+            <span className="truncate font-[family-name:var(--font-display)] text-[15px] font-semibold tracking-tight text-[var(--fg)]">
+              {project.title}
+            </span>
+          </span>
+          <span className="mt-0.5 line-clamp-2 block text-[12px] leading-[1.45] text-[var(--fg-55)]">
+            {project.description}
+          </span>
+        </span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line-15)] text-[var(--fg-60)] transition-colors group-active/row:border-[var(--line-40)] group-active/row:text-[var(--fg)]">
+          <ArrowUpRight size={14} />
+        </span>
+      </Link>
+    </li>
+  );
+}
+
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -380,28 +430,49 @@ export function Projects() {
               Selected Work
             </h2>
           </div>
-          <p className="max-w-xs text-sm text-[var(--fg-50)] md:text-right">
+          <p className="hidden max-w-xs text-sm text-[var(--fg-50)] md:block md:text-right">
             Scroll to move through projects. Open any one for the full story.
+          </p>
+          <p className="max-w-xs text-sm text-[var(--fg-50)] md:hidden">
+            Tap any project for the full story.
           </p>
         </div>
 
-        <div
-          ref={trackRef}
-          className={cn(
-            "flex gap-5 will-change-transform md:gap-6",
-            !isDesktop || reduced
-              ? "hide-scrollbar snap-x snap-mandatory overflow-x-auto pb-4"
-              : "",
-          )}
-        >
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className={cn(!isDesktop || reduced ? "snap-center" : "")}
-            >
-              <ProjectCard project={project} />
-            </div>
-          ))}
+        <div className="md:hidden">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-[11px] tracking-[0.18em] text-[var(--fg-55)] uppercase">
+              {projects.length} projects
+            </span>
+            <span className="text-[11px] tracking-[0.14em] text-[var(--fg-40)] uppercase">
+              Tap to open
+            </span>
+          </div>
+          <ul className="border-t border-[var(--line-10)]">
+            {projects.map((project) => (
+              <ProjectRow key={project.id} project={project} />
+            ))}
+          </ul>
+        </div>
+
+        <div className="hidden md:block">
+          <div
+            ref={trackRef}
+            className={cn(
+              "flex gap-5 will-change-transform md:gap-6",
+              !isDesktop || reduced
+                ? "hide-scrollbar snap-x snap-mandatory overflow-x-auto pb-4"
+                : "",
+            )}
+          >
+            {projects.map((project) => (
+              <div
+                key={project.id}
+                className={cn(!isDesktop || reduced ? "snap-center" : "")}
+              >
+                <ProjectCard project={project} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
