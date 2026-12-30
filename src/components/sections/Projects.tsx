@@ -408,9 +408,9 @@ export function Projects() {
           scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onEnter: () => setCursor("drag", "DRAG"),
+          onEnter: () => setCursor("drag", "SCROLL"),
           onLeave: resetCursor,
-          onEnterBack: () => setCursor("drag", "DRAG"),
+          onEnterBack: () => setCursor("drag", "SCROLL"),
           onLeaveBack: resetCursor,
         },
       });

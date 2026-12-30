@@ -11,7 +11,7 @@ const LABELS: Partial<Record<CursorType, string>> = {
   open: "OPEN",
   close: "CLOSE",
   image: "IMAGE",
-  drag: "DRAG",
+  drag: "SCROLL",
 };
 
 export function CustomCursor() {
