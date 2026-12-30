@@ -94,13 +94,33 @@ export const experience: ExperienceItem[] = [
   {
     id: "al-meezan",
     kind: "Client work",
-    period: "2026",
+    period: "2026 / 27",
     organization: "Al-Meezan",
     role: "Legal platform",
     description:
-      "A paid client build in Next.js: a legal platform taken from the client's own prototype and requirements to a working front end.",
-    points: ["Next.js front end", "Built from the client's prototype"],
+      "A paid client build in Next.js, in development now and launching in early 2027: a legal platform with a legal library and search, an AI assistant, lawyer booking and subscription tiers.",
+    points: [
+      "Legal library and search",
+      "AI assistant",
+      "Lawyer booking",
+      "Subscription tiers",
+    ],
     topics: ["Next.js", "Client work"],
+  },
+  {
+    id: "islamic-web-app",
+    kind: "Volunteer",
+    period: "2027",
+    organization: "Islamic web app · volunteer team",
+    role: "Editor and designer",
+    description:
+      "A volunteer role on a team of more than fifteen people across graphic design, software and media. I am with them as an editor and designer, doing social media content and logo editing until the build starts, and I move to front-end when the team makes the web version.",
+    points: [
+      "More than fifteen people across design, software and media",
+      "Editor and designer until the build starts",
+      "Front-end on the web version when it is made",
+    ],
+    topics: ["Design", "Social media", "Front-end"],
   },
   {
     id: "restaurant",
