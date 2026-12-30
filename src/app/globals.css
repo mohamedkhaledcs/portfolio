@@ -254,6 +254,33 @@ body::-webkit-scrollbar {
   color: var(--fg-strong);
 }
 
+/* Hero duotone spotlight. The mask ramp is fixed rather than borrowed from a
+   theme token: --shadow-mid is 0.22 in light and 0.5 in dark, so using it here
+   made the light circle fade out early and read as a weaker effect. */
+.hero-spot {
+  --mx: 50%;
+  --my: 42%;
+  --spot-r: 0px;
+  --spot-scale: 1;
+  -webkit-mask-image: radial-gradient(
+    circle calc(var(--spot-r) * var(--spot-scale)) at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 54%,
+    transparent 84%
+  );
+  mask-image: radial-gradient(
+    circle calc(var(--spot-r) * var(--spot-scale)) at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 54%,
+    transparent 84%
+  );
+}
+
+/* Light washes the photo out, so the circle runs a little wider there. */
+html[data-theme="light"] .hero-spot {
+  --spot-scale: 1.15;
+}
+
 /* Element resets live in the base layer so Tailwind utilities (which are
    layered) can still set a link's colour and an image's width. Unlayered
    rules outrank every layered utility, which silently killed text-* on <a>. */

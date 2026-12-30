@@ -478,16 +478,7 @@ export function Hero() {
               <div
                 ref={duotoneRef}
                 aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  "--mx": "50%",
-                  "--my": "42%",
-                  "--spot-r": "0px",
-                  WebkitMaskImage:
-                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, var(--shadow-mid) 46%, transparent 74%)",
-                  maskImage:
-                    "radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #000 0%, var(--shadow-mid) 46%, transparent 74%)",
-                } as React.CSSProperties}
+                className="hero-spot pointer-events-none absolute inset-0"
               >
                 <Image
                   src="/images/mohamed/hero.webp"
