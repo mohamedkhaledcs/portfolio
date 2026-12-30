@@ -163,7 +163,9 @@ export function Experience() {
               <div
                 key={item.id}
                 className={`relative ${
-                  item.parts || item.rounds?.some((round) => round.detail)
+                  item.parts ||
+                  item.rounds?.some((round) => round.detail) ||
+                  index === experience.length - 1
                     ? "md:col-span-2"
                     : ""
                 }`}
