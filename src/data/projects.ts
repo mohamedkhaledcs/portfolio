@@ -117,9 +117,9 @@ const ordered: ProjectInput[] = [
     id: "learncs",
     title: "LearnCS",
     description:
-      "A bilingual Computer Science learning platform: 14 paths, 80 units, 2,546 questions and 19 interactive visualizers, with a Next.js front end and an ASP.NET Core backend over PostgreSQL.",
+      "A bilingual Computer Science learning platform: 14 paths, 80 units, 2,546 questions and 27 interactive visualizers, with a Next.js front end and an ASP.NET Core backend over PostgreSQL.",
     summary:
-      "A bilingual Computer Science learning platform: 14 paths, 80 units, 2,546 questions and 19 interactive visualizers, with a Next.js front end over an ASP.NET Core API.",
+      "A bilingual Computer Science learning platform: 14 paths, 80 units, 2,546 questions and 27 interactive visualizers, with a Next.js front end over an ASP.NET Core API.",
     role: "Full stack build",
     context: "Full stack · Education",
     year: "2025",
@@ -130,7 +130,7 @@ const ordered: ProjectInput[] = [
     highlights: [
       "14 learning paths and 80 units",
       "2,546 questions with explanations",
-      "19 interactive visualizers for data structures and algorithms",
+      "27 interactive visualizers for data structures and algorithms",
       "Arabic and English with full RTL and LTR switching",
       "Progress tracked per concept",
       "Next.js front end, ASP.NET Core API, PostgreSQL",
@@ -164,7 +164,7 @@ const ordered: ProjectInput[] = [
     role: "Design and build, competition entry",
     context: "Frontend · Game",
     year: "2025",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    tech: ["Next.js", "TypeScript", "Three.js", "React Three Fiber"],
     liveUrl: "https://n0va-script.vercel.app",
     embeddable: true,
     sourceUrl: "https://github.com/mohamedkhaledcs/nova-script",
@@ -175,7 +175,7 @@ const ordered: ProjectInput[] = [
       "Spacecraft parts with real trade offs between mass, cost and performance",
       "Bilingual interface",
       "Playable offline once loaded",
-      "React, TypeScript, Vite and Tailwind",
+      "Next.js, TypeScript, Three.js and React Three Fiber",
     ],
     sections: [
       {
