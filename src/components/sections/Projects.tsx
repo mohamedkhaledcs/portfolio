@@ -279,8 +279,13 @@ function ProjectCard({
           data-project-content
           className="relative z-30 mt-auto flex items-center gap-3 pt-6"
         >
+          {/* The card overlay above is this card's one tab stop. This control
+              stays clickable for the mouse, but it must not add a second stop
+              that goes to the same case study. */}
           <Link
             href={`/work/${project.id}`}
+            tabIndex={-1}
+            aria-hidden
             data-cursor="open"
             data-cursor-label="OPEN"
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-18)] px-4 py-2 text-[11px] tracking-[0.16em] text-[var(--fg)] uppercase transition-colors hover:border-[var(--line-45)] hover:bg-[var(--fill-5)] group-hover/card:border-[var(--line-40)]"
