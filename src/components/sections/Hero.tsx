@@ -387,9 +387,14 @@ export function Hero() {
             <MagneticButton href="#work">Explore Work</MagneticButton>
             <a
               href="#about"
-              className="inline-flex items-center gap-1 text-[12px] tracking-[0.16em] text-[var(--fg-55)] uppercase transition-colors hover:text-[var(--fg-85)]"
+              className="group/about inline-flex items-center gap-1.5 rounded-full border border-[var(--line-15)] px-4 py-2.5 text-[11px] tracking-[0.16em] text-[var(--fg-65)] uppercase transition-[color,background,border-color,box-shadow] duration-300 hover:border-[var(--accent)]/50 hover:bg-[var(--accent)]/10 hover:text-[var(--accent)] hover:shadow-[0_6px_18px_var(--shadow-mid)] focus-visible:border-[var(--accent)]/50 focus-visible:bg-[var(--accent)]/10 focus-visible:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              About me <ArrowUpRight size={14} />
+              About me
+              <ArrowUpRight
+                size={13}
+                aria-hidden
+                className="transition-transform duration-300 group-hover/about:-translate-y-px group-hover/about:translate-x-px"
+              />
             </a>
           </div>
 
