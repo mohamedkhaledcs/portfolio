@@ -162,7 +162,11 @@ export function Experience() {
             {experience.map((item, index) => (
               <div
                 key={item.id}
-                className={`relative ${item.parts ? "md:col-span-2" : ""}`}
+                className={`relative ${
+                  item.parts || item.rounds?.some((round) => round.detail)
+                    ? "md:col-span-2"
+                    : ""
+                }`}
               >
               <article
                 data-exp-card
