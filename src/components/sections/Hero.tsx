@@ -562,7 +562,7 @@ export function Hero() {
                 <a
                   href={`mailto:${site.email}`}
                   onClick={(event) => event.stopPropagation()}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--line-25)] bg-[var(--fill-10)] px-3 py-1.5 text-[11px] tracking-[0.12em] text-[var(--fg)] uppercase transition-colors hover:bg-[var(--fill-20)]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--line-25)] bg-[var(--fill-10)] px-3 py-1.5 text-[11px] tracking-[0.12em] text-[var(--fg)] uppercase transition-[background,border-color,box-shadow] duration-300 hover:bg-[var(--fill-20)] focus-visible:bg-[var(--fill-20)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   Email me
                 </a>
@@ -571,9 +571,14 @@ export function Hero() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={(event) => event.stopPropagation()}
-                  className="text-[11px] tracking-[0.12em] text-[var(--fg-55)] uppercase transition-colors hover:text-[var(--fg-85)]"
+                  className="group/link inline-flex items-center gap-1.5 rounded-full border border-[var(--line-15)] px-3 py-1.5 text-[11px] tracking-[0.12em] text-[var(--fg-65)] uppercase transition-[color,background,border-color,box-shadow] duration-300 hover:border-[var(--accent)]/50 hover:bg-[var(--accent)]/10 hover:text-[var(--accent)] hover:shadow-[0_6px_18px_var(--shadow-mid)] focus-visible:border-[var(--accent)]/50 focus-visible:bg-[var(--accent)]/10 focus-visible:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   LinkedIn
+                  <ArrowUpRight
+                    size={11}
+                    aria-hidden
+                    className="transition-transform duration-300 group-hover/link:-translate-y-px group-hover/link:translate-x-px"
+                  />
                 </a>
               </div>
             </div>
