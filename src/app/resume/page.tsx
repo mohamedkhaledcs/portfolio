@@ -27,7 +27,7 @@ export default function ResumePage() {
           <div className="flex items-center gap-2">
             <ThemeSwitch label="Dark mode" />
             <a
-              href="/resume.pdf"
+              href="/mohamed%20khaled%20cv.pdf"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-18)] px-3 py-1.5 text-[10px] tracking-[0.16em] text-[var(--fg-70)] uppercase transition-colors hover:border-[var(--line-40)] hover:text-[var(--fg)]"
@@ -35,8 +35,8 @@ export default function ResumePage() {
               <ExternalLink size={12} /> Open
             </a>
             <a
-              href="/resume.pdf"
-              download="Mohamed-Khaled-CV.pdf"
+              href="/mohamed%20khaled%20cv.pdf"
+              download="mohamed khaled cv.pdf"
               style={{ color: "var(--bg)" }} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] px-3.5 py-1.5 text-[10px] font-medium tracking-[0.16em] uppercase transition-opacity hover:opacity-85"
             >
               <Download size={12} /> Download
@@ -63,11 +63,11 @@ export default function ResumePage() {
         <div className="overflow-hidden rounded-2xl border border-[var(--line-12)] bg-[var(--surface)] shadow-[0_40px_120px_var(--shadow-mid)]">
           <div className="flex items-center justify-between gap-3 border-b border-[var(--line-8)] px-4 py-2.5">
             <span className="text-[10px] tracking-[0.18em] text-[var(--fg-40)] uppercase">
-              resume.pdf
+              mohamed khaled cv.pdf
             </span>
             <a
-              href="/resume.pdf"
-              download="Mohamed-Khaled-CV.pdf"
+              href="/mohamed%20khaled%20cv.pdf"
+              download="mohamed khaled cv.pdf"
               className="text-[10px] tracking-[0.16em] text-[var(--fg-55)] uppercase transition-colors hover:text-[var(--fg)]"
             >
               Download
@@ -75,7 +75,7 @@ export default function ResumePage() {
           </div>
 
           <object
-            data="/resume.pdf#view=FitH"
+            data="/mohamed%20khaled%20cv.pdf#view=FitH"
             type="application/pdf"
             className="h-[78vh] min-h-[520px] w-full bg-[var(--surface-2)]"
             aria-label={`${site.name} resume`}
@@ -86,7 +86,7 @@ export default function ResumePage() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="/resume.pdf"
+                  href="/mohamed%20khaled%20cv.pdf"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-20)] px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition-colors hover:border-[var(--line-45)]"
@@ -94,8 +94,8 @@ export default function ResumePage() {
                   <ExternalLink size={13} /> Open the PDF
                 </a>
                 <a
-                  href="/resume.pdf"
-                  download="Mohamed-Khaled-CV.pdf"
+                  href="/mohamed%20khaled%20cv.pdf"
+                  download="mohamed khaled cv.pdf"
                   style={{ color: "var(--bg)" }} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fg)] px-4 py-2 text-[11px] font-medium tracking-[0.16em] uppercase"
                 >
                   <Download size={13} /> Download it

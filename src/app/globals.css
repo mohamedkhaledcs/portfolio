@@ -92,7 +92,7 @@
   --ambient-glow: rgba(56, 120, 180, 0.15);
   --ambient-glow-2: rgba(96, 84, 180, 0.12);
   --grid-line: rgba(255, 255, 255, 0.03);
-  --duotone-filter: grayscale(1) contrast(1.35) brightness(1.05) sepia(0.45) hue-rotate(150deg) saturate(2.6);
+  --duotone-filter: grayscale(1) contrast(1.28) brightness(1.04);
   --page-wash: radial-gradient(120% 80% at 50% -10%, rgba(56, 120, 180, 0.1), transparent 60%);
 }
 
@@ -184,7 +184,7 @@ html[data-theme="light"] {
   --ambient-glow: rgba(56, 189, 248, 0.26);
   --ambient-glow-2: rgba(99, 102, 241, 0.14);
   --grid-line: rgba(11, 15, 20, 0.045);
-  --duotone-filter: grayscale(1) contrast(1.18) brightness(1.22) sepia(0.55) hue-rotate(-16deg) saturate(2.1);
+  --duotone-filter: grayscale(1) contrast(1.14) brightness(1.1);
   --page-wash: radial-gradient(120% 70% at 50% -12%, rgba(56, 189, 248, 0.22), transparent 60%);
 }
 

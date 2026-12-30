@@ -158,7 +158,7 @@ export function Experience() {
             />
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+          <div className="grid items-start gap-4 md:grid-cols-2 md:gap-5">
             {experience.map((item, index) => (
               <div
                 key={item.id}
@@ -177,7 +177,7 @@ export function Experience() {
                 }
                 className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--line-10)] bg-[var(--fill-4)] p-6 will-change-transform transition-[border-color,background,box-shadow] duration-700 hover:border-[var(--accent)]/35 hover:bg-[var(--fill-5)] hover:shadow-[0_24px_60px_var(--shadow-mid)] data-[live=true]:border-[var(--accent)]/22 data-[live=true]:bg-[var(--fill-5)] data-[live=true]:shadow-[0_24px_60px_var(--shadow-mid)] ${
                   item.rounds?.some((round) => round.detail) ? "md:col-span-2" : ""
-                } h-full`}
+                }`}
               >
                 <span
                   aria-hidden
@@ -300,7 +300,7 @@ export function Experience() {
                   )}
                 </div>
 
-                <ul className="relative mt-auto flex flex-wrap gap-2 pt-6 pr-14">
+                <ul className="relative mt-6 flex flex-wrap gap-2 pr-14">
                   {item.topics.map((topic, i) => (
                     <li
                       key={topic}
@@ -312,16 +312,6 @@ export function Experience() {
                   ))}
                 </ul>
               </article>
-
-                {item.parts && (
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute bottom-0 left-1/2 flex h-9 w-9 -translate-x-1/2 translate-y-1/2 items-center justify-center md:h-10 md:w-10"
-                  >
-                    <span className="absolute inset-0 rounded-full border border-[var(--accent)]/35 bg-[var(--bg)] shadow-[0_0_30px_var(--accent-25)]" />
-                    <span className="absolute h-1.5 w-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent-75)]" />
-                  </span>
-                )}
               </div>
             ))}
           </div>

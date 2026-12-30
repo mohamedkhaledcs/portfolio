@@ -106,11 +106,12 @@ export const experience: ExperienceItem[] = [
     id: "restaurant",
     kind: "Build",
     period: "2025",
-    organization: "Restaurant platform · with Hussein Hashiem",
+    organization: "Restaurant platform · team of six, with Hussein Hashiem",
     role: "Ordering, booking and payments",
     description:
-      "A restaurant app built with Hussein Hashiem: customers see what is free before they leave the house, book the table, order from the menu and pay however they want.",
+      "A team of six built this over 15 to 20 days. I took the restaurant side itself, the backend, and the backend methods behind it: customers see what is free before they leave the house, book the table, order from the menu and pay however they want.",
     points: [
+      "Restaurant side, backend, and the backend methods",
       "Book a table and see online whether tables are free",
       "Order from the place, or book a table and go",
       "Pay online or on site",

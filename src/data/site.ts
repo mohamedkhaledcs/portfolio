@@ -10,7 +10,7 @@ export const site = {
     "I build front ends that feel calm to use: fast pages, clear structure, and details that hold up when you look closer.",
   email: "mohamed.khaled.career@gmail.com",
   resume: "/resume",
-  resumeFile: "/resume.pdf",
+  resumeFile: "/mohamed%20khaled%20cv.pdf",
   socials: {
     github: "https://github.com/mohamedkhaledcs",
     linkedin: "https://www.linkedin.com/in/mohamedkhaledcs",
