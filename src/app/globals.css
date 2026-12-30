@@ -265,14 +265,14 @@ body::-webkit-scrollbar {
   -webkit-mask-image: radial-gradient(
     circle calc(var(--spot-r) * var(--spot-scale)) at var(--mx) var(--my),
     #000 0%,
-    rgba(0, 0, 0, 0.92) 54%,
-    transparent 84%
+    rgba(0, 0, 0, 0.55) 46%,
+    transparent 76%
   );
   mask-image: radial-gradient(
     circle calc(var(--spot-r) * var(--spot-scale)) at var(--mx) var(--my),
     #000 0%,
-    rgba(0, 0, 0, 0.92) 54%,
-    transparent 84%
+    rgba(0, 0, 0, 0.55) 46%,
+    transparent 76%
   );
 }
 
