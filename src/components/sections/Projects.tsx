@@ -18,7 +18,7 @@ function ProjectMedia({
 }) {
   return (
     <div
-      className="relative aspect-[16/10] overflow-hidden border-b border-[var(--line-10)]"
+      className="relative h-[clamp(170px,26vh,290px)] shrink-0 overflow-hidden border-b border-[var(--line-10)] md:h-auto md:min-h-0 md:flex-1"
       style={{
         background: `linear-gradient(145deg, ${project.accent}28, var(--surface-2) 52%, var(--bg-2))`,
       }}
@@ -119,16 +119,20 @@ function ProjectCard({
         },
       });
 
-      gsap.from(number, {
-        y: 12,
-        duration: 0.6,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 92%",
-          toggleActions: "play none none none",
-        },
-      });
+      // Every project has a cover, so the ghost number only exists on the
+      // fallback tile. Tweening a missing node logged a GSAP warning per card.
+      if (number) {
+        gsap.from(number, {
+          y: 12,
+          duration: 0.6,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 92%",
+            toggleActions: "play none none none",
+          },
+        });
+      }
     },
     { scope: cardRef, dependencies: [reduced] },
   );
@@ -197,8 +201,8 @@ function ProjectCard({
     gsap.to(cardRef.current, {
       rotateY: 0,
       rotateX: 0,
-      y: -6,
-      borderColor: "var(--hair-strong)",
+      y: 0,
+      borderColor: "var(--line-10)",
       duration: 0.6,
       ease: "power3.out",
     });
@@ -213,7 +217,7 @@ function ProjectCard({
   return (
     <article
       ref={cardRef}
-      className="project-card group/card relative flex w-[min(78vw,420px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-[var(--line-10)] bg-[var(--surface)] shadow-[inset_0_1px_0_var(--hair-soft),0_30px_80px_-44px_var(--shadow-strong)] [transform-style:preserve-3d] md:w-[min(52vw,460px)]"
+      className="project-card group/card relative flex w-[min(78vw,420px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-[var(--line-10)] bg-[var(--surface)] shadow-[inset_0_1px_0_var(--hair-soft),0_30px_80px_-44px_var(--shadow-strong)] [transform-style:preserve-3d] md:h-[min(660px,calc(100svh-14rem))] md:w-[min(52vw,460px)]"
       onMouseEnter={onEnter}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -234,7 +238,7 @@ function ProjectCard({
 
       <ProjectMedia project={project} />
 
-      <div className="relative flex flex-1 flex-col p-5 md:p-6">
+      <div className="relative flex shrink-0 flex-col p-5 md:p-6">
         <div
           data-project-content
           className="mb-3 flex items-center justify-between gap-3"
@@ -418,7 +422,7 @@ export function Projects() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative z-10 overflow-hidden bg-[var(--bg)] py-24 md:h-screen md:py-0"
+      className="relative z-10 overflow-hidden bg-[var(--bg)] py-24 md:h-screen md:pt-16 md:pb-0"
     >
       <div className="mx-auto flex h-full max-w-[1400px] flex-col justify-center px-5 md:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">

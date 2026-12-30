@@ -542,14 +542,15 @@ export function Hero() {
               } ${isTouch ? "text-[var(--fg-55)]" : "hidden md:block text-[var(--fg-70)]"}`}
               aria-hidden
             >
-              Click the photo
+              {isTouch ? "Tap the photo" : "Click the photo"}
             </div>
 
             <div
+              aria-hidden={!locked}
               className={`absolute inset-x-3 top-3 z-30 rounded-2xl border border-[var(--line-15)] bg-[var(--surface-3)]/80 p-4 backdrop-blur-md transition-all duration-500 ${
                 locked
                   ? "translate-y-0 opacity-100"
-                  : "pointer-events-none translate-y-3 opacity-0"
+                  : "pointer-events-none invisible translate-y-3 opacity-0"
               }`}
               onClick={(event) => event.stopPropagation()}
             >

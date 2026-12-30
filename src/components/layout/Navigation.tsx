@@ -20,9 +20,29 @@ export function Navigation() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+
+    // The page behind the menu must not move. Lenis drives the window scroll,
+    // so locking <body> alone was not enough: the document itself is locked,
+    // and Escape closes the menu for anyone on a keyboard.
+    const { body, documentElement } = document;
+    const previousBody = body.style.overflow;
+    const previousHtml = documentElement.style.overflow;
+    body.style.overflow = "hidden";
+    documentElement.style.overflow = "hidden";
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+
     return () => {
-      document.body.style.overflow = "";
+      body.style.overflow = previousBody;
+      documentElement.style.overflow = previousHtml;
+      lenis?.start();
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 

@@ -19,6 +19,10 @@ export function SmoothScroller({ children }: { children: ReactNode }) {
 
     lenis.on("scroll", ScrollTrigger.update);
 
+    // The mobile menu needs to freeze the page while it is open, and Lenis
+    // drives the window scroll itself, so it has to be stopped by name.
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+
     const ticker = (time: number) => {
       lenis.raf(time * 1000);
     };
@@ -29,6 +33,7 @@ export function SmoothScroller({ children }: { children: ReactNode }) {
     return () => {
       gsap.ticker.remove(ticker);
       lenis.destroy();
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, [reduced]);
 
