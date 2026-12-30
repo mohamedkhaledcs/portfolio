@@ -181,6 +181,14 @@ export function Hero() {
       const node = duotoneRef.current;
       if (!node) return;
 
+      // The drift was moving a zero radius, so the circle never appeared on a
+      // phone. Open it once, then let the orbit carry it across the photo.
+      const open = gsap.fromTo(
+        node,
+        { "--spot-r": "0px" },
+        { "--spot-r": "210px", duration: 1.4, delay: 0.5, ease: "power3.out" },
+      );
+
       const orbit = { angle: -35 };
       const tween = gsap.to(orbit, {
         angle: 325,
@@ -197,6 +205,7 @@ export function Hero() {
       });
 
       return () => {
+        open.kill();
         tween.kill();
       };
     },
