@@ -355,7 +355,7 @@ function ProjectRow({
               {project.title}
             </span>
           </span>
-          <span className="mt-0.5 line-clamp-2 block text-[12px] leading-[1.45] text-[var(--fg-55)]">
+          <span className="mt-0.5 line-clamp-2 text-[12px] leading-[1.45] text-[var(--fg-55)]">
             {project.description}
           </span>
         </span>
