@@ -4,6 +4,14 @@ A calm, cinematic portfolio for Mohamed Khaled, a frontend developer and Compute
 
 Live: https://mohamedkhaledcs.vercel.app
 
+## Screenshots
+
+<img src="screenshots/hero.webp" alt="Hero section" width="100%">
+
+<img src="screenshots/work.webp" alt="Selected Work gallery" width="100%">
+
+<img src="screenshots/stack.webp" alt="Stack section" width="100%">
+
 CV: [mohamed khaled cv.pdf](public/mohamed%20khaled%20cv.pdf), also served at https://mohamedkhaledcs.vercel.app/mohamed%20khaled%20cv.pdf
 
 ## Stack
